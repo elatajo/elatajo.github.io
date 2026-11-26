@@ -412,7 +412,7 @@
           <input
             id="search-input"
             type="text"
-            placeholder="Buscar por tarea: 'anuncios', 'datos', 'brief', 'diapositivas'..."
+            placeholder="Buscar entre los 25 protocolos..."
             class="w-full pl-10 pr-4 py-2.5 bg-brand-surface border border-brand-border rounded-xl text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all"
           />
         </div>
@@ -437,7 +437,7 @@
       </div>
     </section>
 
-    <!-- GRID DE WORKFLOWS -->
+    <!-- GRID DE 25 WORKFLOWS -->
     <section id="workflows-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-20 sm:mb-24">
     </section>
 
@@ -481,7 +481,7 @@
           </p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-brand-surface border border-indigo-500/20 text-indigo-400 font-mono text-xs font-bold flex items-center justify-center mb-4">
+        <div class="p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border">
           <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono text-xs font-bold flex items-center justify-center mb-4">
             03
           </div>
@@ -564,231 +564,34 @@
   </div>
 
   <script>
+    // BASE DE DATOS MAESTRA: 25 PROTOCOLOS DESBLOQUEADOS CON IMÁGENES ÚNICAS
+    // BASE DE DATOS MAESTRA DEFINITIVA: LOS 25 PROTOCOLOS CONECTADOS A SU PROPIO ARCHIVO
     const WORKFLOWS_DATA = [
-      {
-        id: 'wf-01',
-        url: 'auditoria-ensayos.html',
-        status: 'active',
-        title: 'Auditoría sin piedad de textos y propuestas',
-        category: 'Redacción',
-        timeSaved: '45 min',
-        slowTime: '60 min',
-        fastTime: '3 min',
-        image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
-        summary: 'Encuentra las 3 debilidades de tu texto antes de presentarlo y blinda tu argumento contra objeciones de clientes o profesores.',
-        recommendedModel: 'Claude 3.5 Sonnet',
-        prompt: `Actúa como un evaluador implacable. Analiza de forma crítica este texto y dime sin rodeos cuáles son sus 3 puntos más débiles.`
-      },
-      {
-        id: 'wf-02',
-        url: 'desmontar-papers.html',
-        status: 'active',
-        title: 'Desmontar estudios de mercado densos',
-        category: 'Estrategia',
-        timeSaved: '60 min',
-        slowTime: '90 min',
-        fastTime: '4 min',
-        image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80',
-        summary: 'Extrae hallazgos, números clave y oportunidades de negocio de reportes de 30 páginas sin leer palabreo de relleno.',
-        recommendedModel: 'Claude 3.5 Sonnet / GPT-4o',
-        prompt: `Actúa como un analista de estrategia. Procesa el siguiente reporte y genera una tabla sinóptica con los hallazgos indispensables.`
-      },
-      {
-        id: 'wf-03',
-        url: 'simulador-examenes.html',
-        status: 'active',
-        title: 'Simulador de preguntas difíciles de clientes',
-        category: 'Estrategia',
-        timeSaved: '90 min',
-        slowTime: '120 min',
-        fastTime: '5 min',
-        image: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=800&q=80',
-        summary: 'Obliga a la IA a hacerte las 5 preguntas más incómodas que un cliente escéptico te haría sobre tu propuesta para ir preparado.',
-        recommendedModel: 'GPT-4o',
-        prompt: `Actúa como un cliente exigente y hazme las preguntas más difíciles posibles para poner a prueba esta idea.`
-      },
-      {
-        id: 'wf-04',
-        url: 'arreglar-datos.html',
-        status: 'active',
-        title: 'Arreglar datos rotos y pasarlos a Excel',
-        category: 'Automatización',
-        timeSaved: '30 min',
-        slowTime: '40 min',
-        fastTime: '1 min',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
-        summary: 'Convierte listas mal copiadas de PDFs y datos caóticos en tablas CSV impecables listas para abrir en hojas de cálculo.',
-        recommendedModel: 'Cualquier LLM',
-        prompt: `Convierte los datos desestructurados adjuntos en una tabla estructurada en formato CSV delimitada por comas (,).`
-      },
-      {
-        id: 'wf-05',
-        url: 'estructurar-diapositivas.html',
-        status: 'active',
-        title: 'Estructurar diapositivas desde apuntes',
-        category: 'Redacción',
-        timeSaved: '75 min',
-        slowTime: '90 min',
-        fastTime: '5 min',
-        image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80',
-        summary: 'Transforma notas dispersas en un guión de diapositivas con balance de texto, notas para el orador y jerarquía visual.',
-        recommendedModel: 'Claude 3.5 Sonnet',
-        prompt: `Convierte el siguiente bloque de notas en un esquema estructurado para una presentación de diapositivas de alto impacto.`
-      },
-      {
-        id: 'wf-06',
-        url: 'minutas-clases.html',
-        status: 'active',
-        title: 'Minutas ejecutivas de reuniones y clases grabadas',
-        category: 'Automatización',
-        timeSaved: '120 min',
-        slowTime: '120 min',
-        fastTime: '6 min',
-        image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
-        summary: 'Convierte transcripciones automáticas desordenadas de audios de 2 horas en listas de decisiones, tareas y fechas clave.',
-        recommendedModel: 'GPT-4o / Claude',
-        prompt: `Analiza la siguiente transcripción cruda y genera un reporte estructurado de acuerdos, fechas y conceptos principales.`
-      },
-      {
-        id: 'wf-07',
-        url: 'generador-ganchos.html',
-        status: 'active',
-        title: 'Generador de ganchos (Hooks) que frenan el scroll',
-        category: 'Publicidad',
-        timeSaved: '40 min',
-        slowTime: '60 min',
-        fastTime: '2 min',
-        image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80',
-        summary: 'Crea 10 aperturas psicológicas para videos de TikTok, Reels o anuncios para atrapar al usuario en los primeros 3 segundos.',
-        recommendedModel: 'Claude 3.5 Sonnet',
-        prompt: `Genera 10 ganchos de apertura viral para retener la atención en los primeros 3 segundos de un video publicitario.`
-      },
-      {
-        id: 'wf-08',
-        url: 'brief-creativo.html',
-        status: 'active',
-        title: 'De audios desordenados del cliente a un Brief de 1 página',
-        category: 'Estrategia',
-        timeSaved: '50 min',
-        slowTime: '75 min',
-        fastTime: '3 min',
-        image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80',
-        summary: 'Pega las notas caóticas del cliente y extrae el objetivo real, el público que compra y la propuesta de valor sin perder el tiempo.',
-        recommendedModel: 'GPT-4o',
-        prompt: `Filtra este audio y crea un Brief Creativo de 1 página con objetivo, público, tono y entregables obligatorios.`
-      },
-      {
-        id: 'wf-09',
-        url: '#',
-        status: 'coming-soon',
-        title: 'Transformar características aburridas en beneficios de venta',
-        category: 'Redacción',
-        timeSaved: '35 min',
-        slowTime: '45 min',
-        fastTime: '2 min',
-        image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80',
-        summary: 'Convierte datos técnicos fríos en razones emocionales que le demuestran al cliente qué gana comprando tu producto.',
-        recommendedModel: 'Claude 3.5 Sonnet',
-        prompt: ``
-      },
-      {
-        id: 'wf-10',
-        url: '#',
-        status: 'coming-soon',
-        title: 'Espionaje ético de competencia: qué están diciendo',
-        category: 'Publicidad',
-        timeSaved: '60 min',
-        slowTime: '90 min',
-        fastTime: '4 min',
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-        summary: 'Analiza los anuncios y textos de tus competidores para encontrar los ángulos que ellos están ignorando y atacarlos.',
-        recommendedModel: 'Claude 3.5 Sonnet / GPT-4o',
-        prompt: ``
-      },
-      {
-        id: 'wf-11',
-        url: '#',
-        status: 'coming-soon',
-        title: 'Escáner de dolores reales en comentarios de redes',
-        category: 'Estrategia',
-        timeSaved: '70 min',
-        slowTime: '90 min',
-        fastTime: '3 min',
-        image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
-        summary: 'Pega 30 quejas o reseñas de productos y extrae las palabras y frustraciones exactas de la gente para usarlas en tus anuncios.',
-        recommendedModel: 'Claude 3.5 Sonnet',
-        prompt: ``
-      },
-      {
-        id: 'wf-12',
-        url: '#',
-        status: 'coming-soon',
-        title: 'Guión de 5 pasos para presentar ideas y vender el pitch',
-        category: 'Estrategia',
-        timeSaved: '80 min',
-        slowTime: '120 min',
-        fastTime: '5 min',
-        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
-        summary: 'Estructura tus propuestas creativas para que el cliente entienda el retorno de su dinero antes de empezar a opinar sobre los colores.',
-        recommendedModel: 'GPT-4o',
-        prompt: ``
-      },
-      {
-        id: 'wf-13',
-        url: '#',
-        status: 'coming-soon',
-        title: 'Generador de 20 nombres de campaña y conceptos pegajosos',
-        category: 'Publicidad',
-        timeSaved: '45 min',
-        slowTime: '60 min',
-        fastTime: '2 min',
-        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
-        summary: 'Obtén 20 caminos creativos de naming categorizados por estilo (humor, autoridad, rebeldía) para no quedarte con la primera idea.',
-        recommendedModel: 'Claude 3.5 Sonnet',
-        prompt: ``
-      },
-      {
-        id: 'wf-14',
-        url: '#',
-        status: 'coming-soon',
-        title: 'Secuencia de 3 correos para recuperar clientes fríos',
-        category: 'Redacción',
-        timeSaved: '50 min',
-        slowTime: '70 min',
-        fastTime: '3 min',
-        image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80',
-        summary: 'Escribe emails persuasivos con tono humano y sin sonar a spam para reactivar prospectos que dejaron de contestar.',
-        recommendedModel: 'Claude 3.5 Sonnet',
-        prompt: ``
-      },
-      {
-        id: 'wf-15',
-        url: '#',
-        status: 'coming-soon',
-        title: 'Matriz de contenido semanal: 5 pilares sin bloqueo',
-        category: 'Publicidad',
-        timeSaved: '65 min',
-        slowTime: '90 min',
-        fastTime: '4 min',
-        image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80',
-        summary: 'Organiza el contenido de tu marca para toda la semana distribuido en entretener, educar, generar confianza y vender.',
-        recommendedModel: 'GPT-4o / Claude',
-        prompt: ``
-      },
-      {
-        id: 'wf-16',
-        url: '#',
-        status: 'coming-soon',
-        title: 'Reescribir copys comerciales en tono local dominicano',
-        category: 'Redacción',
-        timeSaved: '30 min',
-        slowTime: '45 min',
-        fastTime: '2 min',
-        image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
-        summary: 'Adapta anuncios fríos traducidos de marcas globales a un español dominicano natural, cercano y que conecte en Santo Domingo y Santiago.',
-        recommendedModel: 'Claude 3.5 Sonnet',
-        prompt: ``
-      }
+      { id: 'wf-01', url: 'auditoria-ensayos.html', status: 'active', title: 'Auditoría sin piedad de textos y propuestas', category: 'Redacción', timeSaved: '45 min', slowTime: '60 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80', summary: 'Encuentra las 3 debilidades de tu texto antes de presentarlo y blinda tu argumento contra objeciones de clientes o profesores.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Actúa como un evaluador implacable. Analiza de forma crítica este texto y dime sin rodeos cuáles son sus 3 puntos más débiles.\n\n[PEGA TU TEXTO AQUÍ]` },
+      { id: 'wf-02', url: 'desmontar-papers.html', status: 'active', title: 'Desmontar estudios de mercado densos', category: 'Estrategia', timeSaved: '60 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80', summary: 'Extrae hallazgos, números clave y oportunidades de negocio de reportes de 30 páginas sin leer palabreo de relleno.', recommendedModel: 'Claude 3.5 Sonnet / GPT-4o', prompt: `Actúa como un analista de estrategia. Procesa el siguiente reporte y genera una tabla sinóptica con los hallazgos indispensables.\n\n[PEGA EL TEXTO AQUÍ]` },
+      { id: 'wf-03', url: 'simulador-examenes.html', status: 'active', title: 'Simulador de preguntas difíciles de clientes', category: 'Estrategia', timeSaved: '90 min', slowTime: '120 min', fastTime: '5 min', image: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=800&q=80', summary: 'Obliga a la IA a hacerte las 5 preguntas más incómodas que un cliente escéptico te haría sobre tu propuesta para ir preparado.', recommendedModel: 'GPT-4o', prompt: `Actúa como un cliente exigente y hazme las preguntas más difíciles posibles para poner a prueba esta idea.\n\n[DESCRIBE TU PROPUESTA]` },
+      { id: 'wf-04', url: 'arreglar-datos.html', status: 'active', title: 'Arreglar datos rotos y pasarlos a Excel', category: 'Automatización', timeSaved: '30 min', slowTime: '40 min', fastTime: '1 min', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80', summary: 'Convierte listas mal copiadas de PDFs y datos caóticos en tablas CSV impecables listas para abrir en hojas de cálculo.', recommendedModel: 'Cualquier LLM', prompt: `Convierte los datos desestructurados adjuntos en una tabla estructurada en formato CSV delimitada por comas (,).\n\n[PEGA LOS DATOS]` },
+      { id: 'wf-05', url: 'estructurar-diapositivas.html', status: 'active', title: 'Estructurar diapositivas desde apuntes', category: 'Redacción', timeSaved: '75 min', slowTime: '90 min', fastTime: '5 min', image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80', summary: 'Transforma notas dispersas en un guión de diapositivas con balance de texto, notas para el orador y jerarquía visual.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Convierte el siguiente bloque de notas en un esquema estructurado para una presentación de 10 diapositivas con notas para el orador.\n\n[PEGA TUS NOTAS]` },
+      { id: 'wf-06', url: 'minutas-clases.html', status: 'active', title: 'Minutas ejecutivas de reuniones y clases grabadas', category: 'Automatización', timeSaved: '120 min', slowTime: '120 min', fastTime: '6 min', image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80', summary: 'Convierte transcripciones automáticas desordenadas de audios de 2 horas en listas de decisiones, tareas y fechas clave.', recommendedModel: 'GPT-4o / Claude', prompt: `Analiza la siguiente transcripción cruda y genera un reporte estructurado de acuerdos, fechas y conceptos principales.\n\n[PEGA LA TRANSCRIPCIÓN]` },
+      { id: 'wf-07', url: 'generador-ganchos.html', status: 'active', title: 'Generador de ganchos (Hooks) que frenan el scroll', category: 'Publicidad', timeSaved: '40 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80', summary: 'Crea 10 aperturas psicológicas para videos de TikTok, Reels o anuncios para atrapar al usuario en los primeros 3 segundos.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Genera 10 ganchos de apertura viral para retener la atención en los primeros 3 segundos de un video publicitario sobre [TEMA].` },
+      { id: 'wf-08', url: 'brief-creativo.html', status: 'active', title: 'De audios desordenados del cliente a un Brief de 1 página', category: 'Estrategia', timeSaved: '50 min', slowTime: '75 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80', summary: 'Pega las notas caóticas del cliente y extrae el objetivo real, el público que compra y la propuesta de valor sin perder el tiempo.', recommendedModel: 'GPT-4o', prompt: `Filtra este audio y crea un Brief Creativo de 1 página con objetivo comercial, público real, tono y entregables obligatorios.\n\n[PEGA EL AUDIO]` },
+      { id: 'wf-09', url: 'beneficios-venta.html', status: 'active', title: 'Transformar características aburridas en beneficios de venta', category: 'Redacción', timeSaved: '35 min', slowTime: '45 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80', summary: 'Convierte datos técnicos fríos en razones emocionales que le demuestran al cliente qué gana comprando tu producto.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Actúa como copywriter senior. Transforma estas 5 características técnicas en beneficios emocionales irresistibles.\n\n[PEGA LAS CARACTERÍSTICAS]` },
+      { id: 'wf-10', url: 'espionaje-competencia.html', status: 'active', title: 'Espionaje ético de competencia: qué están diciendo', category: 'Publicidad', timeSaved: '60 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', summary: 'Analiza los anuncios y textos de tus competidores para encontrar los ángulos que ellos están ignorando y atacarlos.', recommendedModel: 'Claude 3.5 Sonnet / GPT-4o', prompt: `Analiza los siguientes anuncios de mi competencia directa y dime qué cliché repiten y qué ángulo nuevo puedo atacar.\n\n[PEGA LOS ANUNCIOS]` },
+      { id: 'wf-11', url: 'dolores-redes.html', status: 'active', title: 'Escáner de dolores reales en comentarios de redes', category: 'Estrategia', timeSaved: '70 min', slowTime: '90 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80', summary: 'Pega 30 quejas o reseñas de productos y extrae las palabras y frustraciones exactas de la gente para usarlas en tus anuncios.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Analiza estos comentarios reales de clientes. Extrae las 5 frustraciones más repetidas y redacta 3 titulares usando sus palabras exactas.\n\n[PEGA LOS COMENTARIOS]` },
+      { id: 'wf-12', url: 'pitch-ventas.html', status: 'active', title: 'Guión de 5 pasos para presentar ideas y vender el pitch', category: 'Estrategia', timeSaved: '80 min', slowTime: '120 min', fastTime: '5 min', image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80', summary: 'Estructura tus propuestas creativas para que el cliente entienda el retorno de su dinero antes de empezar a opinar sobre los colores.', recommendedModel: 'GPT-4o', prompt: `Estructura una presentación de ventas (pitch) en 5 pasos para defender esta idea creativa ante un cliente escéptico.\n\n[DESCRIBE TU IDEA]` },
+      { id: 'wf-13', url: 'nombres-campana.html', status: 'active', title: 'Generador de 20 nombres de campaña y conceptos pegajosos', category: 'Publicidad', timeSaved: '45 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80', summary: 'Obtén 20 caminos creativos de naming categorizados por estilo (humor, autoridad, rebeldía) para no quedarte con la primera idea.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Genera 20 nombres creativos y slogans para una campaña sobre [PRODUCTO/SERVICIO], divididos por estilo. Cero clichés.` },
+      { id: 'wf-14', url: 'correos-frios.html', status: 'active', title: 'Secuencia de 3 correos para recuperar clientes fríos', category: 'Redacción', timeSaved: '50 min', slowTime: '70 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&w=800&q=80', summary: 'Escribe emails persuasivos con tono humano y sin sonar a spam para reactivar prospectos que dejaron de contestar.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Redacta una secuencia de 3 correos breves (máx. 90 palabras) para reactivar a un cliente que pidió cotización de [SERVICIO].` },
+      { id: 'wf-15', url: 'matriz-contenido.html', status: 'active', title: 'Matriz de contenido semanal: 5 pilares sin bloqueo', category: 'Publicidad', timeSaved: '65 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80', summary: 'Organiza el contenido de tu marca para toda la semana distribuido en entretener, educar, generar confianza y vender.', recommendedModel: 'GPT-4o / Claude', prompt: `Crea una matriz de contenido semanal para una marca de [NICHO] con 5 publicaciones estratégicas por objetivo.` },
+      { id: 'wf-16', url: 'tono-dominicano.html', status: 'active', title: 'Reescribir copys comerciales en tono local dominicano', category: 'Redacción', timeSaved: '30 min', slowTime: '45 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80', summary: 'Adapta anuncios fríos traducidos de marcas globales a un español dominicano natural, cercano y que conecte en Santo Domingo y Santiago.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Reescribe este texto publicitario neutro a un español dominicano profesional, cercano y comercial.\n\n[PEGA EL COPY AQUÍ]` },
+      { id: 'wf-17', url: 'calendario-editorial.html', status: 'active', title: 'Calendario editorial automatizado para marcas', category: 'Automatización', timeSaved: '90 min', slowTime: '120 min', fastTime: '5 min', image: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80', summary: 'Crea parrillas mensuales estructuradas por plataformas, formatos de entrega y llamados a la acción en una tabla lista para Notion o Excel.', recommendedModel: 'GPT-4o', prompt: `Genera un calendario editorial de 15 días para [MARCA] en formato CSV listo para importar en Notion o Excel.` },
+      { id: 'wf-18', url: 'estructura-landing.html', status: 'active', title: 'Estructura de landing page que convierte visitas en ventas', category: 'Publicidad', timeSaved: '75 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80', summary: 'Arquitectura completa de secciones, titulares y textos persuasivos diseñada para páginas web de lanzamiento y venta directa.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Diseña el wireframe de texto completo para una landing page de alta conversión para [PRODUCTO].` },
+      { id: 'wf-19', url: 'metricas-pauta.html', status: 'active', title: 'Traducción de métricas de pauta a reportes ejecutivos', category: 'Estrategia', timeSaved: '60 min', slowTime: '80 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=80', summary: 'Explica métricas complejas como ROAS, CTR y CPA en palabras sencillas de negocio para que el cliente entienda los resultados de su pauta.', recommendedModel: 'GPT-4o', prompt: `Toma estos números crudos de campaña publicitaria y redáctame un resumen ejecutivo claro explicando el retorno real.\n\n[PEGA LOS NÚMEROS]` },
+      { id: 'wf-20', url: 'curaduria-moodboards.html', status: 'active', title: 'Curaduría de moodboards y referencias visuales con IA', category: 'Publicidad', timeSaved: '40 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80', summary: 'Define la dirección estética, iluminación fotográfica, armonía de colores HEX y tipografías para armar tableros visuales sólidos.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Actúa como Director de Arte. Para una marca de [DESCRIPCIÓN], define 2 direcciones visuales con paleta HEX, iluminación y tipografía.` },
+      { id: 'wf-21', url: 'manejo-crisis.html', status: 'active', title: 'Manejo de crisis en redes y respuestas a haters', category: 'Redacción', timeSaved: '30 min', slowTime: '50 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1577563908411-5077b6dc7624?auto=format&fit=crop&w=800&q=80', summary: 'Protocolos de respuesta elegante, empática y asertiva ante comentarios negativos públicos para proteger la reputación de marca.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Un usuario dejó esta queja agresiva: "[COMENTARIO]". Redacta 2 respuestas elegantes que desactiven la crisis y protejan la marca.` },
+      { id: 'wf-22', url: 'guiones-ugc.html', status: 'active', title: 'Estructura de guiones para creadores UGC', category: 'Publicidad', timeSaved: '50 min', slowTime: '70 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80', summary: 'Briefs y guiones cronometrados paso a paso para que los creadores de contenido graben videos orgánicos auténticos que venden.', recommendedModel: 'GPT-4o', prompt: `Escribe un guión de 30 segundos en formato UGC para promocionar [PRODUCTO], con columna visual y guión hablado natural.` },
+      { id: 'wf-23', url: 'lanzamiento-preventa.html', status: 'active', title: 'Checklist de lanzamiento de producto en preventa', category: 'Estrategia', timeSaved: '100 min', slowTime: '150 min', fastTime: '6 min', image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80', summary: 'Fases cronológicas de intriga, apertura de lista de espera y escasez real para ejecutar lanzamientos digitales exitosos.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Diseña un plan maestro de lanzamiento en 3 fases (Intriga, Carrito Abierto, Cierre) para el producto [NOMBRE].` },
+      { id: 'wf-24', url: 'cotizacion-agencias.html', status: 'active', title: 'Cotización y cálculo de horas de diseño para agencias', category: 'Automatización', timeSaved: '45 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80', summary: 'Desglosa presupuestos profesionales basados en alcance, rondas de revisión y complejidad técnica sin regalar tu trabajo.', recommendedModel: 'GPT-4o', prompt: `Actúa como Director Operativo de agencia. Desglosa el estimado de horas por etapa para un proyecto de [DESCRIPCIÓN].` },
+      { id: 'wf-25', url: 'optimizacion-seo.html', status: 'active', title: 'Optimización SEO de artículos sin perder naturalidad', category: 'Redacción', timeSaved: '40 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80', summary: 'Integra palabras clave en títulos, subtítulos y párrafos iniciales para posicionar en Google manteniendo un tono humano impecable.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Optimiza este texto para la palabra clave "[PALABRA CLAVE]" sugiriendo un nuevo H1, 3 H2 y primer párrafo natural.\n\n[PEGA EL TEXTO]` }
     ];
 
     let activeCategory = 'Todos';
@@ -1002,7 +805,6 @@
       } else if (activeAuditMode === 'squint') {
         // --- ESTUDIO MODO 2: SQUINT TEST (JERARQUÍA DE MASAS) ---
         scoreLabel.textContent = 'Auditoría de Masas Ópticas (Squint)';
-        // Calculamos retención de masa: si el titular contrasta, el score es alto
         const squintScore = m.contrastRatio > 3.0 ? 82 : 55;
         scoreNumber.textContent = squintScore;
         scoreBar.style.width = `${squintScore}%`;
@@ -1120,7 +922,7 @@
       if (type === 'bad') {
         auditImg.src = 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80';
       } else {
-        auditImg.src = 'https://images.unsplash.com/photo-1542744094-3a31727560fa?auto=format&fit=crop&w=1200&q=80';
+        auditImg.src = 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80';
       }
       setAuditMode('normal');
     }
