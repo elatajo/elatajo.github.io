@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de lanzamiento en preventa — El Atajo</title>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://elatajo.github.io/lanzamiento-preventa.html">
+  <meta property="og:title" content="Checklist de lanzamiento de producto en preventa — El Atajo">
+  <meta property="og:description" content="Fases cronológicas de intriga, lista de espera y escasez real para ejecutar lanzamientos digitales exitosos.">
+  <meta property="og:image" content="https://elatajo.github.io/og-image.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2313151A' stroke='%23232732' stroke-width='1.5'/><path d='M10 22L22 10M22 10H14M22 10V18' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }, colors: { brand: { background: '#0B0C0E', surface: '#13151A', card: '#181B22', border: '#232732', accent: '#38BDF8', accentHover: '#0EA5E9', pill: '#1E222D' } } } } }</script>
+  <style>body{background-color:#0B0C0E;-webkit-font-smoothing:antialiased;}#webgl-canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:0.5;}.glass-nav{background:rgba(11,12,14,0.85);backdrop-filter:blur(20px);}</style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans relative overflow-x-hidden">
+  <canvas id="webgl-canvas"></canvas>
+  <header class="glass-nav border-b border-brand-border/60 sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors">← Volver a El Atajo</a>
+      <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-pill border border-brand-border text-slate-300">Protocolo de Estrategia</span>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-6 pt-12 pb-24 flex-1 w-full relative z-10">
+    <div class="flex flex-wrap items-center gap-3 mb-6">
+      <span class="px-2.5 py-1 rounded-md text-xs font-semibold uppercase bg-brand-surface border border-brand-border text-slate-300">Estrategia</span>
+      <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">⚡ Ahorro real: 100 min</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.1] mb-6">Checklist de lanzamiento de producto en preventa</h1>
+    <p class="text-slate-400 text-lg leading-relaxed mb-8">Publicar un producto diciendo "Ya disponible" sin calentar a la audiencia garantiza cero ventas el primer día. Orquesta una campaña escalonada de intriga, apertura y cierre en minutos.</p>
+    <div class="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden mb-12 border border-brand-border bg-slate-900">
+      <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=1200&q=80" alt="Lanzamiento de producto" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-85">
+    </div>
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+      <div class="p-6 rounded-2xl bg-brand-surface border border-brand-border"><div class="text-[11px] font-mono text-rose-400 uppercase font-semibold">El Camino Largo</div><div class="text-2xl font-bold text-white mt-1 mb-2">~150 minutos</div><p class="text-slate-400 text-xs">Improvisar publicaciones de lanzamiento el mismo día de la salida sin haber creado anticipación ni lista de espera previa.</p></div>
+      <div class="p-6 rounded-2xl bg-brand-surface border border-sky-500/30"><div class="text-[11px] font-mono text-emerald-400 uppercase font-semibold">Con El Atajo</div><div class="text-2xl font-bold text-white mt-1 mb-2">~6 minutos</div><p class="text-slate-400 text-xs">Obtienes un cronograma maestro día por día con las piezas gráficas, historias y correos exactos de las 3 fases.</p></div>
+    </section>
+    <div class="p-6 rounded-2xl bg-brand-card border border-brand-border mb-12">
+      <div class="flex justify-between items-center mb-4">
+        <span class="text-xs font-mono uppercase text-sky-400 font-semibold">Instrucción Maestra (Claude 3.5 Sonnet)</span>
+        <button id="copy-btn" onclick="copyArticlePrompt()" class="px-4 py-2 bg-brand-accent hover:bg-brand-accentHover text-black text-xs font-semibold rounded-xl">Copiar Instrucción</button>
+      </div>
+      <div class="bg-black/80 border border-brand-border/80 rounded-xl p-4">
+        <pre id="article-prompt" class="font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed">Actúa como Director de Lanzamientos Digitales y Growth Marketing.
+
+Producto a lanzar: [NOMBRE, QUÉ ES Y PRECIO DE PREVENTA].
+Fecha de lanzamiento: [FECHA].
+
+Diseña un Plan Maestro de Lanzamiento de 10 días dividido en 3 fases:
+1. Fase de Intriga (Días 1 al 5): Qué mostrar detrás de cámaras para despertar curiosidad y abrir una lista de espera VIP sin revelar el precio todavía.
+2. Fase de Apertura / Preventa (Días 6 al 8): El incentivo exclusivo por comprar primero (ej. bono limitado o precio especial) y qué objeciones derribar en historias.
+3. Fase de Cierre / Urgencia Real (Días 9 y 10): Mensajes de últimas horas antes de que suba el precio o cierre el lote.
+
+Detalla día por día: Acción en Redes + Mensaje de WhatsApp/Email.</pre>
+      </div>
+    </div>
+    <div class="border-t border-brand-border/80 pt-8 flex justify-between items-center">
+      <a href="guiones-ugc.html" class="text-xs font-semibold text-slate-400 hover:text-white">← Anterior: Guiones UGC</a>
+      <a href="cotizacion-agencias.html" class="text-xs font-semibold text-sky-400 hover:text-sky-300">Siguiente: Cotización de diseño →</a>
+    </div>
+  </main>
+  <script>
+    function copyArticlePrompt() { navigator.clipboard.writeText(document.getElementById('article-prompt').innerText); const b=document.getElementById('copy-btn'); b.innerText='¡Copiado!'; setTimeout(()=>b.innerText='Copiar Instrucción',2000); }
+    const c=document.getElementById('webgl-canvas'),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,1,1000);cam.position.z=400;const r=new THREE.WebGLRenderer({canvas:c,alpha:true});r.setSize(window.innerWidth,window.innerHeight);const g=new THREE.BufferGeometry(),p=new Float32Array(1500);for(let i=0;i<1500;i++)p[i]=(Math.random()-0.5)*1200;g.setAttribute('position',new THREE.BufferAttribute(p,3));const pts=new THREE.Points(g,new THREE.PointsMaterial({size:2.5,color:0x38bdf8,transparent:true,opacity:0.4}));s.add(pts);function a(){requestAnimationFrame(a);pts.rotation.y+=0.0004;r.render(s,cam);}a();
+  </script>
+</body>
+</html>

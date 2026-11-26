@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estructura de landing page que convierte — El Atajo</title>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://elatajo.github.io/estructura-landing.html">
+  <meta property="og:title" content="Estructura de landing page que convierte visitas en ventas — El Atajo">
+  <meta property="og:description" content="Arquitectura completa de secciones y textos persuasivos diseñada para páginas de lanzamiento y venta directa.">
+  <meta property="og:image" content="https://elatajo.github.io/og-image.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2313151A' stroke='%23232732' stroke-width='1.5'/><path d='M10 22L22 10M22 10H14M22 10V18' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }, colors: { brand: { background: '#0B0C0E', surface: '#13151A', card: '#181B22', border: '#232732', accent: '#38BDF8', accentHover: '#0EA5E9', pill: '#1E222D' } } } } }</script>
+  <style>body{background-color:#0B0C0E;-webkit-font-smoothing:antialiased;}#webgl-canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:0.5;}.glass-nav{background:rgba(11,12,14,0.85);backdrop-filter:blur(20px);}</style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans relative overflow-x-hidden">
+  <canvas id="webgl-canvas"></canvas>
+  <header class="glass-nav border-b border-brand-border/60 sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors">← Volver a El Atajo</a>
+      <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-pill border border-brand-border text-slate-300">Protocolo de Publicidad</span>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-6 pt-12 pb-24 flex-1 w-full relative z-10">
+    <div class="flex flex-wrap items-center gap-3 mb-6">
+      <span class="px-2.5 py-1 rounded-md text-xs font-semibold uppercase bg-brand-surface border border-brand-border text-slate-300">Publicidad</span>
+      <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">⚡ Ahorro real: 75 min</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.1] mb-6">Estructura de landing page que convierte visitas en ventas</h1>
+    <p class="text-slate-400 text-lg leading-relaxed mb-8">De nada sirve pagar anuncios si la gente llega a una página web confusa. Diseña el esqueleto textual exacto (Wireframe Copy) antes de abrir Figma o Framer.</p>
+    <div class="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden mb-12 border border-brand-border bg-slate-900">
+      <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=80" alt="Diseño de interfaz web" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-85">
+    </div>
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+      <div class="p-6 rounded-2xl bg-brand-surface border border-brand-border"><div class="text-[11px] font-mono text-rose-400 uppercase font-semibold">El Camino Largo</div><div class="text-2xl font-bold text-white mt-1 mb-2">~90 minutos</div><p class="text-slate-400 text-xs">Diseñar primero los bloques visuales con texto falso "Lorem Ipsum" y luego descubrir que los textos reales no caben o no persuaden.</p></div>
+      <div class="p-6 rounded-2xl bg-brand-surface border border-sky-500/30"><div class="text-[11px] font-mono text-emerald-400 uppercase font-semibold">Con El Atajo</div><div class="text-2xl font-bold text-white mt-1 mb-2">~4 minutos</div><p class="text-slate-400 text-xs">Generas la arquitectura de 6 bloques de persuasión directa lista para vaciar en tu maquetación web.</p></div>
+    </section>
+    <div class="p-6 rounded-2xl bg-brand-card border border-brand-border mb-12">
+      <div class="flex justify-between items-center mb-4">
+        <span class="text-xs font-mono uppercase text-sky-400 font-semibold">Instrucción Maestra (Claude 3.5 Sonnet)</span>
+        <button id="copy-btn" onclick="copyArticlePrompt()" class="px-4 py-2 bg-brand-accent hover:bg-brand-accentHover text-black text-xs font-semibold rounded-xl">Copiar Instrucción</button>
+      </div>
+      <div class="bg-black/80 border border-brand-border/80 rounded-xl p-4">
+        <pre id="article-prompt" class="font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed">Actúa como un Especialista en CRO (Optimización de Conversión) y Arquitecto Web.
+
+Mi oferta es: [DESCRIBE EL PRODUCTO, PRECIO Y PÚBLICO].
+
+Redacta el guión completo (Wireframe Copy) para una Landing Page dividida en estas 6 secciones exactas:
+1. Hero Section: Titular H1 irresistible (máx. 10 palabras), Subtítulo explicando cómo funciona y texto exacto del botón (CTA).
+2. La Fricción (El Problema): 3 viñetas describiendo el dolor actual que eliminamos.
+3. La Solución (3 Pilares): Cómo nuestro producto resuelve eso con beneficios claros.
+4. Prueba Social / Credibilidad: Qué dato o formato de testimonio debe ir aquí.
+5. Preguntas Frecuentes (Objeciones): Las 3 dudas que frenan la compra y sus respuestas breves.
+6. Cierre de Urgencia: Sección final invitando a actuar hoy sin riesgo.</pre>
+      </div>
+    </div>
+    <div class="border-t border-brand-border/80 pt-8 flex justify-between items-center">
+      <a href="calendario-editorial.html" class="text-xs font-semibold text-slate-400 hover:text-white">← Anterior: Calendario editorial</a>
+      <a href="metricas-pauta.html" class="text-xs font-semibold text-sky-400 hover:text-sky-300">Siguiente: Reportes de pauta →</a>
+    </div>
+  </main>
+  <script>
+    function copyArticlePrompt() { navigator.clipboard.writeText(document.getElementById('article-prompt').innerText); const b=document.getElementById('copy-btn'); b.innerText='¡Copiado!'; setTimeout(()=>b.innerText='Copiar Instrucción',2000); }
+    const c=document.getElementById('webgl-canvas'),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,1,1000);cam.position.z=400;const r=new THREE.WebGLRenderer({canvas:c,alpha:true});r.setSize(window.innerWidth,window.innerHeight);const g=new THREE.BufferGeometry(),p=new Float32Array(1500);for(let i=0;i<1500;i++)p[i]=(Math.random()-0.5)*1200;g.setAttribute('position',new THREE.BufferAttribute(p,3));const pts=new THREE.Points(g,new THREE.PointsMaterial({size:2.5,color:0x38bdf8,transparent:true,opacity:0.4}));s.add(pts);function a(){requestAnimationFrame(a);pts.rotation.y+=0.0004;r.render(s,cam);}a();
+  </script>
+</body>
+</html>

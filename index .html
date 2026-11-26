@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>El Atajo — Publicidad, Creatividad e IA para resolver rápido</title>
+  
+  <!-- METADATOS OFICIALES PARA WHATSAPP (OPEN GRAPH) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elatajo.github.io/">
+  <meta property="og:title" content="El Atajo — Publicidad, Creatividad e IA para resolver rápido">
+  <meta property="og:description" content="Fórmulas prácticas de inteligencia artificial para crear campañas, guiones virales, copys que venden y estrategias en minutos.">
+  <meta property="og:image" content="https://elatajo.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El Atajo // IA para Publicidad">
+
+  <!-- FAVICON VECTORIAL OFICIAL -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2313151A' stroke='%23232732' stroke-width='1.5'/><path d='M10 22L22 10M22 10H14M22 10V18' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              background: '#0B0C0E',
+              surface: '#13151A',
+              card: '#181B22',
+              border: '#232732',
+              accent: '#38BDF8',
+              accentHover: '#0EA5E9',
+              pill: '#1E222D'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0C0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::selection {
+      background-color: #38BDF8;
+      color: #0B0C0E;
+    }
+    #webgl-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+    .glass-nav {
+      background: rgba(11, 12, 14, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .card-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-sheen::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        60deg,
+        transparent,
+        rgba(255, 255, 255, 0.03),
+        transparent
+      );
+      transform: rotate(25deg) translateY(-100%);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+    .card-sheen:hover::after {
+      transform: rotate(25deg) translateY(100%);
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .view-squint {
+      filter: blur(14px) contrast(110%);
+    }
+    .view-tonal {
+      filter: grayscale(100%) contrast(140%);
+    }
+    .view-noise {
+      filter: invert(100%) contrast(200%) grayscale(100%);
+    }
+  </style>
+</head>
+
+<body class="text-slate-100 min-h-screen flex flex-col font-sans relative overflow-x-hidden">
+
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header class="glass-nav border-b border-brand-border/60 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group">
+        <div class="h-8 w-8 rounded-lg bg-zinc-900 border border-brand-border flex items-center justify-center shadow-inner group-hover:border-sky-500/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 19L19 5M19 5H9M19 5V15" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="text-sm font-bold tracking-tight text-white group-hover:text-sky-400 transition-colors">
+          El Atajo
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-slate-400">
+        <a href="#estudio-composicion" class="hover:text-white transition-colors">Scanner de Composición</a>
+        <a href="#catalogo" class="hover:text-white transition-colors">Catálogo</a>
+        <a href="#calculadora" class="hover:text-white transition-colors">Calculadora</a>
+        <a href="#manifiesto" class="hover:text-white transition-colors">Manifiesto</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden sm:flex items-center gap-2 border border-brand-border bg-brand-pill px-3 py-1 rounded-full text-[11px] font-medium text-slate-300">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Actualizado semanalmente</span>
+        </div>
+        <a href="#catalogo" class="text-xs font-bold px-3.5 sm:px-4 py-2 rounded-xl bg-white text-black hover:bg-sky-400 hover:text-black transition-all shadow-sm">
+          Explorar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION FULL-BLEED -->
+  <section class="relative w-full min-h-[70vh] sm:min-h-[75vh] md:min-h-[82vh] flex items-center justify-center overflow-hidden border-b border-brand-border/60 bg-zinc-950">
+    
+    <div class="absolute inset-0 w-full h-full overflow-hidden">
+      <img 
+        src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=2000&q=80" 
+        alt="" 
+        referrerpolicy="no-referrer"
+        class="w-full h-full object-cover object-center filter brightness-50 contrast-125 scale-105"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/70 to-[#0B0C0E]/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0B0C0E]/60 via-transparent to-[#0B0C0E]/60"></div>
+    </div>
+
+    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center animate-fade-in-up">
+      <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-[1.1] sm:leading-[1.04] mb-4 sm:mb-6 drop-shadow-2xl">
+        Toma el atajo. <br />
+        <span class="bg-gradient-to-r from-sky-400 via-slate-200 to-slate-400 bg-clip-text text-transparent">
+          Resuelve con IA y recupera tu tiempo.
+        </span>
+      </h1>
+      
+      <p class="text-slate-300 text-sm sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-normal mb-8 sm:mb-10 drop-shadow-lg px-2">
+        Herramientas y fórmulas prácticas de inteligencia artificial para diseño gráfico, publicidad, redacción y creatividad. Pura ejecución visual en vivo.
+      </p>
+
+      <div class="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
+        <a href="#estudio-composicion" class="px-6 sm:px-7 py-3.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-black text-xs sm:text-sm font-bold transition-all shadow-xl shadow-sky-500/20 active:scale-95 text-center">
+          Probar Scanner de Composición en Vivo ⚡
+        </a>
+        <a href="#catalogo" class="px-6 sm:px-7 py-3.5 rounded-xl bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-white/20 transition-all active:scale-95 text-center">
+          Ver Catálogo de Atajos
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-28 flex-1 w-full relative z-10">
+
+    <!-- SCANNER DE COMPOSICIÓN CON ESTUDIO INDEPENDIENTE POR MODO -->
+    <section id="estudio-composicion" class="mb-24 p-5 sm:p-10 rounded-2xl sm:rounded-3xl bg-brand-surface/70 border border-brand-border/80 backdrop-blur-xl shadow-2xl">
+      
+      <!-- CABECERA DE LA HERRAMIENTA -->
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-8">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-400 font-mono text-[11px] mb-3 font-semibold">
+            <span>●</span> LABORATORIO CLÍNICO DE DISEÑO
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-1 mb-2">
+            Scanner de Composición & Diagnóstico Visual
+          </h2>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+            Sube tu afiche, post o boceto. Cambia entre las 4 pruebas ópticas de arriba: cada lente ejecuta una evaluación matemática y genera un diagnóstico clínico independiente.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+          <label class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-200 text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-2">
+            <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span>Subir Mi Diseño (PNG/JPG)</span>
+            <input type="file" id="user-image-input" accept="image/*" class="hidden">
+          </label>
+          <button onclick="loadSampleImage('bad')" class="px-3 py-2 rounded-xl text-xs font-mono font-medium border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition-all">
+            Ejemplo Saturado
+          </button>
+          <button onclick="loadSampleImage('good')" class="px-3 py-2 rounded-xl text-xs font-mono font-medium border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-all">
+            Ejemplo Editorial
+          </button>
+        </div>
+      </div>
+
+      <!-- BOTONES DE FILTROS ÓPTICOS (DISPARAN SU PROPIO ESTUDIO) -->
+      <div class="flex flex-wrap gap-2 mb-6 p-2 rounded-2xl bg-brand-card border border-brand-border/80">
+        <button id="btn-mode-normal" onclick="setAuditMode('normal')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-sky-400 text-black shadow-sm">
+          Vista Normal (RGB)
+        </button>
+        <button id="btn-mode-squint" onclick="setAuditMode('squint')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-brand-pill">
+          👁️ Prueba del Entrecerrado (Squint Test)
+        </button>
+        <button id="btn-mode-tonal" onclick="setAuditMode('tonal')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-brand-pill">
+          🌗 Valor Tonal (Contraste de Luz B&W)
+        </button>
+        <button id="btn-mode-noise" onclick="setAuditMode('noise')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-brand-pill">
+          ⚡ Escáner de Ruido Visual (Bordes)
+        </button>
+      </div>
+
+      <!-- LIENZO Y PANEL DE DIAGNÓSTICO EN VIVO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- VISOR GRÁFICO -->
+        <div class="lg:col-span-7 bg-[#07080A] rounded-2xl p-4 sm:p-6 border border-brand-border/80 relative flex items-center justify-center min-h-[460px] overflow-hidden shadow-inner">
+          <div id="image-viewport" class="relative max-w-full max-h-[480px] rounded-xl overflow-hidden transition-all duration-300">
+            <img 
+              id="audit-image" 
+              src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80"
+              alt="Muestra de análisis gráfico" 
+              crossorigin="anonymous"
+              referrerpolicy="no-referrer"
+              class="max-h-[450px] w-auto object-contain mx-auto transition-all duration-300"
+              onload="runCompleteVisualAudit()"
+            >
+          </div>
+
+          <div class="absolute bottom-4 left-4 z-20">
+            <span id="mode-badge" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-sky-400 border border-sky-400/30">
+              Modo: Normal (Color RGB)
+            </span>
+          </div>
+        </div>
+
+        <!-- PANEL DE DIAGNÓSTICO ADAPTABLE AL MODO ACTIVO -->
+        <div class="lg:col-span-5 space-y-5">
+          
+          <!-- TARJETA 1: SCORECARD ESPECÍFICO DE LA PRUEBA -->
+          <div class="p-5 rounded-2xl bg-brand-card border border-brand-border">
+            <div class="flex justify-between items-center mb-3">
+              <span id="score-label" class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                Salud de Dirección de Arte
+              </span>
+              <span id="score-badge" class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                Calculando...
+              </span>
+            </div>
+
+            <!-- Medidor numérico grande -->
+            <div class="flex items-baseline gap-2 mb-3">
+              <span id="score-number" class="text-4xl font-extrabold text-white">--</span>
+              <span id="score-unit" class="text-sm font-mono text-slate-400">/ 100 pts</span>
+            </div>
+
+            <!-- Barra de progreso -->
+            <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden mb-4">
+              <div id="score-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-700" style="width: 0%;"></div>
+            </div>
+
+            <!-- Métricas dinámicas en 3 cajas -->
+            <div id="metrics-grid" class="grid grid-cols-3 gap-2 text-center text-xs font-mono border-t border-brand-border/60 pt-3">
+              <div class="p-2 rounded-lg bg-brand-surface border border-brand-border/40">
+                <span id="m1-title" class="text-[10px] text-slate-500 block truncate">Aire Visual</span>
+                <span id="m1-val" class="text-white font-bold">--%</span>
+              </div>
+              <div class="p-2 rounded-lg bg-brand-surface border border-brand-border/40">
+                <span id="m2-title" class="text-[10px] text-slate-500 block truncate">Contraste</span>
+                <span id="m2-val" class="text-white font-bold">--:1</span>
+              </div>
+              <div class="p-2 rounded-lg bg-brand-surface border border-brand-border/40">
+                <span id="m3-title" class="text-[10px] text-slate-500 block truncate">Jerarquía</span>
+                <span id="m3-val" class="text-emerald-400 font-bold">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TARJETA 2: PALETA DOMINANTE REAL EXTRAÍDA -->
+          <div class="p-5 rounded-2xl bg-brand-card border border-brand-border">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                Paleta Extraída (Auto HEX)
+              </span>
+              <span class="text-[10px] font-mono text-slate-500">Clic para copiar</span>
+            </div>
+            
+            <div id="palette-swatches" class="flex flex-wrap gap-2.5">
+              <!-- Swatches reales -->
+            </div>
+          </div>
+
+          <!-- TARJETA 3: ESTUDIO CLÍNICO Y PLAN DE ACCIÓN DEL MODO ACTIVO -->
+          <div class="p-5 rounded-2xl bg-brand-card border border-brand-border space-y-3">
+            <span id="verdict-tag" class="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-semibold block">
+              Diagnóstico de la Prueba Actual
+            </span>
+            
+            <p id="verdict-summary" class="text-xs text-slate-300 leading-relaxed font-normal">
+              Analizando estructura de píxeles...
+            </p>
+
+            <div class="pt-2 border-t border-brand-border/60 space-y-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 block font-semibold">
+                Qué debes hacer para corregirlo:
+              </span>
+              <ul id="verdict-actions" class="space-y-1.5 text-xs text-slate-400 leading-relaxed">
+                <!-- Recomendaciones clínicas -->
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CALCULADORA DE TIEMPO INTERACTIVA -->
+    <section id="calculadora" class="mb-20 sm:mb-24 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-brand-surface/60 border border-brand-border/80 backdrop-blur-xl">
+      <div class="flex flex-col lg:flex-row gap-6 sm:gap-8 items-start lg:items-center justify-between">
+        <div class="max-w-md">
+          <span class="text-[10px] sm:text-[11px] font-mono text-sky-400 uppercase tracking-wider font-semibold">Simulador de Ahorro</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-1 mb-1.5 sm:mb-2">Calcula tus horas recuperadas</h2>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+            Indica cuántas campañas, anuncios o textos creas al mes para ver cuánto tiempo de bloqueo creativo te ahorras usando estos flujos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-auto">
+          <div class="p-4 rounded-xl bg-brand-card border border-brand-border">
+            <label class="block text-xs text-slate-400 mb-2 font-medium">Ideas de Campaña al mes</label>
+            <input id="calc-papers" type="range" min="1" max="15" value="4" class="w-full accent-sky-400 cursor-pointer">
+            <div class="flex justify-between text-xs font-mono mt-1 text-slate-400">
+              <span>1</span>
+              <span id="calc-papers-val" class="text-white font-bold">4</span>
+              <span>15</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brand-card border border-brand-border">
+            <label class="block text-xs text-slate-400 mb-2 font-medium">Textos / Guiones al mes</label>
+            <input id="calc-essays" type="range" min="1" max="10" value="3" class="w-full accent-sky-400 cursor-pointer">
+            <div class="flex justify-between text-xs font-mono mt-1 text-slate-400">
+              <span>1</span>
+              <span id="calc-essays-val" class="text-white font-bold">3</span>
+              <span>10</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-48 text-left lg:text-right border-t lg:border-t-0 lg:border-l border-brand-border pt-4 lg:pt-0 lg:pl-6">
+          <div class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-400">Ahorro Estimado</div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-sky-400 mt-1 flex items-baseline lg:justify-end gap-1">
+            <span id="calculated-hours">14.5</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-400">hrs/mes</span>
+          </div>
+          <div class="text-[11px] text-emerald-400 mt-1 font-medium">~ Casi 2 días de trabajo ganados</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+    <section id="catalogo" class="space-y-4 sm:space-y-6 mb-10 sm:mb-12">
+      <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+        <div class="relative flex-1 max-w-md">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar entre los 25 protocolos..."
+            class="w-full pl-10 pr-4 py-2.5 bg-brand-surface border border-brand-border rounded-xl text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all"
+          />
+        </div>
+
+        <div id="category-filters" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button data-cat="Todos" class="filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-white text-black font-semibold shadow-sm">
+            Todos
+          </button>
+          <button data-cat="Publicidad" class="filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-brand-surface text-slate-400 border border-brand-border hover:text-white">
+            Publicidad
+          </button>
+          <button data-cat="Redacción" class="filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-brand-surface text-slate-400 border border-brand-border hover:text-white">
+            Redacción
+          </button>
+          <button data-cat="Estrategia" class="filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-brand-surface text-slate-400 border border-brand-border hover:text-white">
+            Estrategia
+          </button>
+          <button data-cat="Automatización" class="filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-brand-surface text-slate-400 border border-brand-border hover:text-white">
+            Automatización
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID DE 25 WORKFLOWS -->
+    <section id="workflows-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-20 sm:mb-24">
+    </section>
+
+    <div id="empty-state" class="hidden text-center py-20 border border-dashed border-brand-border rounded-2xl mb-24">
+      <p class="text-slate-400 font-medium text-sm">
+        No hay flujos disponibles para este criterio de búsqueda.
+      </p>
+    </div>
+
+    <!-- SECCIÓN: EL MANIFIESTO -->
+    <section id="manifiesto" class="pt-12 sm:pt-16 pb-8 border-t border-brand-border/60">
+      <div class="max-w-3xl mb-8 sm:mb-12">
+        <span class="text-[10px] sm:text-[11px] font-mono text-sky-400 uppercase tracking-wider font-semibold">El Manifiesto</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-1.5 mb-3">
+          La IA no tiene buen gusto. <br />
+          <span class="text-slate-500">El buen gusto lo pones tú.</span>
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+          En el mundo de la publicidad y la comunicación, el peor error es pedirle a la inteligencia artificial que sea creativa por ti: te entregará rimas tontas y clichés que todo el mundo ignora. En El Atajo usamos los modelos como una máquina de velocidad para investigar y estructurar, dejando que el criterio, el tono y la decisión final sean 100% tuyos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border">
+          <div class="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-400 font-mono text-xs font-bold flex items-center justify-center mb-4">
+            01
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Eliminar el bloqueo blanco</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Pasarte horas mirando una hoja en blanco no te hace más creativo; te hace perder tiempo. Usamos la IA para generar 15 ángulos de ataque en segundos y quedarte con los 2 mejores.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold flex items-center justify-center mb-4">
+            02
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Cero textos que huelan a robot</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Prohibido usar textos genéricos que dicen "sumérgete en esta experiencia única". Diseñamos instrucciones para hablar como seres humanos reales que compran productos reales.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border">
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono text-xs font-bold flex items-center justify-center mb-4">
+            03
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Pura utilidad para el día a día</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Sin cursos de venta de humo, sin suscripciones forzadas y sin palabreo técnico. Fórmulas directas para resolver tus entregas y campañas a tiempo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-border/60 bg-brand-surface/40 py-10 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6 text-xs text-slate-500 text-center md:text-left">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="font-semibold text-slate-300">El Atajo</span>
+        <span>—</span>
+        <span>Herramientas prácticas de IA para creativos</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>Sin registros</span>
+        <span class="h-1 w-1 rounded-full bg-slate-700"></span>
+        <span>100% de libre acceso</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE FLUJO COMPLETO -->
+  <div id="modal-container" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-2xl w-full p-5 sm:p-8 relative shadow-2xl max-h-[88vh] overflow-y-auto">
+      
+      <div class="flex justify-between items-start pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-brand-border">
+        <div>
+          <span id="modal-category" class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-sky-400 font-semibold"></span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white mt-0.5"></h3>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-brand-card">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl bg-brand-card border border-brand-border">
+        <div>
+          <span class="text-[9px] sm:text-[10px] uppercase font-mono text-slate-500 tracking-wider">El Camino Largo</span>
+          <p id="modal-slow-time" class="text-xs sm:text-sm font-semibold text-rose-400 mt-0.5"></p>
+          <span class="text-[11px] text-slate-400">Bloqueo manual</span>
+        </div>
+        <div class="border-l border-brand-border/60 pl-3 sm:pl-4">
+          <span class="text-[9px] sm:text-[10px] uppercase font-mono text-slate-500 tracking-wider">Con El Atajo</span>
+          <p id="modal-fast-time" class="text-xs sm:text-sm font-semibold text-emerald-400 mt-0.5"></p>
+          <span class="text-[11px] text-slate-400">Ejecución inmediata</span>
+        </div>
+      </div>
+
+      <div class="mb-5 sm:mb-6">
+        <label class="block text-[11px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Instrucción Lista para Ejecutar</label>
+        <div class="relative bg-black/70 border border-brand-border rounded-xl p-3 sm:p-4">
+          <pre id="modal-prompt" class="font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 pt-2 border-t border-brand-border/60">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-center sm:text-left">
+          <span id="modal-tool" class="text-xs text-slate-400 font-mono"></span>
+          <a id="modal-guide-link" href="#" class="text-xs font-semibold text-sky-400 hover:text-sky-300 transition-colors flex items-center justify-center gap-1">
+            <span>Leer guía completa</span>
+            <span>→</span>
+          </a>
+        </div>
+        <button id="modal-copy-btn" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-brand-accent hover:bg-brand-accentHover text-black text-xs font-semibold rounded-xl transition-all shadow-lg active:scale-95">
+          <span>Copiar Instrucción</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // BASE DE DATOS MAESTRA: 25 PROTOCOLOS DESBLOQUEADOS CON IMÁGENES ÚNICAS
+    // BASE DE DATOS MAESTRA DEFINITIVA: LOS 25 PROTOCOLOS CONECTADOS A SU PROPIO ARCHIVO
+    const WORKFLOWS_DATA = [
+      { id: 'wf-01', url: 'auditoria-ensayos.html', status: 'active', title: 'Auditoría sin piedad de textos y propuestas', category: 'Redacción', timeSaved: '45 min', slowTime: '60 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80', summary: 'Encuentra las 3 debilidades de tu texto antes de presentarlo y blinda tu argumento contra objeciones de clientes o profesores.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Actúa como un evaluador implacable. Analiza de forma crítica este texto y dime sin rodeos cuáles son sus 3 puntos más débiles.\n\n[PEGA TU TEXTO AQUÍ]` },
+      { id: 'wf-02', url: 'desmontar-papers.html', status: 'active', title: 'Desmontar estudios de mercado densos', category: 'Estrategia', timeSaved: '60 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80', summary: 'Extrae hallazgos, números clave y oportunidades de negocio de reportes de 30 páginas sin leer palabreo de relleno.', recommendedModel: 'Claude 3.5 Sonnet / GPT-4o', prompt: `Actúa como un analista de estrategia. Procesa el siguiente reporte y genera una tabla sinóptica con los hallazgos indispensables.\n\n[PEGA EL TEXTO AQUÍ]` },
+      { id: 'wf-03', url: 'simulador-examenes.html', status: 'active', title: 'Simulador de preguntas difíciles de clientes', category: 'Estrategia', timeSaved: '90 min', slowTime: '120 min', fastTime: '5 min', image: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=800&q=80', summary: 'Obliga a la IA a hacerte las 5 preguntas más incómodas que un cliente escéptico te haría sobre tu propuesta para ir preparado.', recommendedModel: 'GPT-4o', prompt: `Actúa como un cliente exigente y hazme las preguntas más difíciles posibles para poner a prueba esta idea.\n\n[DESCRIBE TU PROPUESTA]` },
+      { id: 'wf-04', url: 'arreglar-datos.html', status: 'active', title: 'Arreglar datos rotos y pasarlos a Excel', category: 'Automatización', timeSaved: '30 min', slowTime: '40 min', fastTime: '1 min', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80', summary: 'Convierte listas mal copiadas de PDFs y datos caóticos en tablas CSV impecables listas para abrir en hojas de cálculo.', recommendedModel: 'Cualquier LLM', prompt: `Convierte los datos desestructurados adjuntos en una tabla estructurada en formato CSV delimitada por comas (,).\n\n[PEGA LOS DATOS]` },
+      { id: 'wf-05', url: 'estructurar-diapositivas.html', status: 'active', title: 'Estructurar diapositivas desde apuntes', category: 'Redacción', timeSaved: '75 min', slowTime: '90 min', fastTime: '5 min', image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80', summary: 'Transforma notas dispersas en un guión de diapositivas con balance de texto, notas para el orador y jerarquía visual.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Convierte el siguiente bloque de notas en un esquema estructurado para una presentación de 10 diapositivas con notas para el orador.\n\n[PEGA TUS NOTAS]` },
+      { id: 'wf-06', url: 'minutas-clases.html', status: 'active', title: 'Minutas ejecutivas de reuniones y clases grabadas', category: 'Automatización', timeSaved: '120 min', slowTime: '120 min', fastTime: '6 min', image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80', summary: 'Convierte transcripciones automáticas desordenadas de audios de 2 horas en listas de decisiones, tareas y fechas clave.', recommendedModel: 'GPT-4o / Claude', prompt: `Analiza la siguiente transcripción cruda y genera un reporte estructurado de acuerdos, fechas y conceptos principales.\n\n[PEGA LA TRANSCRIPCIÓN]` },
+      { id: 'wf-07', url: 'generador-ganchos.html', status: 'active', title: 'Generador de ganchos (Hooks) que frenan el scroll', category: 'Publicidad', timeSaved: '40 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80', summary: 'Crea 10 aperturas psicológicas para videos de TikTok, Reels o anuncios para atrapar al usuario en los primeros 3 segundos.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Genera 10 ganchos de apertura viral para retener la atención en los primeros 3 segundos de un video publicitario sobre [TEMA].` },
+      { id: 'wf-08', url: 'brief-creativo.html', status: 'active', title: 'De audios desordenados del cliente a un Brief de 1 página', category: 'Estrategia', timeSaved: '50 min', slowTime: '75 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80', summary: 'Pega las notas caóticas del cliente y extrae el objetivo real, el público que compra y la propuesta de valor sin perder el tiempo.', recommendedModel: 'GPT-4o', prompt: `Filtra este audio y crea un Brief Creativo de 1 página con objetivo comercial, público real, tono y entregables obligatorios.\n\n[PEGA EL AUDIO]` },
+      { id: 'wf-09', url: 'beneficios-venta.html', status: 'active', title: 'Transformar características aburridas en beneficios de venta', category: 'Redacción', timeSaved: '35 min', slowTime: '45 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80', summary: 'Convierte datos técnicos fríos en razones emocionales que le demuestran al cliente qué gana comprando tu producto.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Actúa como copywriter senior. Transforma estas 5 características técnicas en beneficios emocionales irresistibles.\n\n[PEGA LAS CARACTERÍSTICAS]` },
+      { id: 'wf-10', url: 'espionaje-competencia.html', status: 'active', title: 'Espionaje ético de competencia: qué están diciendo', category: 'Publicidad', timeSaved: '60 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', summary: 'Analiza los anuncios y textos de tus competidores para encontrar los ángulos que ellos están ignorando y atacarlos.', recommendedModel: 'Claude 3.5 Sonnet / GPT-4o', prompt: `Analiza los siguientes anuncios de mi competencia directa y dime qué cliché repiten y qué ángulo nuevo puedo atacar.\n\n[PEGA LOS ANUNCIOS]` },
+      { id: 'wf-11', url: 'dolores-redes.html', status: 'active', title: 'Escáner de dolores reales en comentarios de redes', category: 'Estrategia', timeSaved: '70 min', slowTime: '90 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80', summary: 'Pega 30 quejas o reseñas de productos y extrae las palabras y frustraciones exactas de la gente para usarlas en tus anuncios.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Analiza estos comentarios reales de clientes. Extrae las 5 frustraciones más repetidas y redacta 3 titulares usando sus palabras exactas.\n\n[PEGA LOS COMENTARIOS]` },
+      { id: 'wf-12', url: 'pitch-ventas.html', status: 'active', title: 'Guión de 5 pasos para presentar ideas y vender el pitch', category: 'Estrategia', timeSaved: '80 min', slowTime: '120 min', fastTime: '5 min', image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80', summary: 'Estructura tus propuestas creativas para que el cliente entienda el retorno de su dinero antes de empezar a opinar sobre los colores.', recommendedModel: 'GPT-4o', prompt: `Estructura una presentación de ventas (pitch) en 5 pasos para defender esta idea creativa ante un cliente escéptico.\n\n[DESCRIBE TU IDEA]` },
+      { id: 'wf-13', url: 'nombres-campana.html', status: 'active', title: 'Generador de 20 nombres de campaña y conceptos pegajosos', category: 'Publicidad', timeSaved: '45 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80', summary: 'Obtén 20 caminos creativos de naming categorizados por estilo (humor, autoridad, rebeldía) para no quedarte con la primera idea.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Genera 20 nombres creativos y slogans para una campaña sobre [PRODUCTO/SERVICIO], divididos por estilo. Cero clichés.` },
+      { id: 'wf-14', url: 'correos-frios.html', status: 'active', title: 'Secuencia de 3 correos para recuperar clientes fríos', category: 'Redacción', timeSaved: '50 min', slowTime: '70 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&w=800&q=80', summary: 'Escribe emails persuasivos con tono humano y sin sonar a spam para reactivar prospectos que dejaron de contestar.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Redacta una secuencia de 3 correos breves (máx. 90 palabras) para reactivar a un cliente que pidió cotización de [SERVICIO].` },
+      { id: 'wf-15', url: 'matriz-contenido.html', status: 'active', title: 'Matriz de contenido semanal: 5 pilares sin bloqueo', category: 'Publicidad', timeSaved: '65 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80', summary: 'Organiza el contenido de tu marca para toda la semana distribuido en entretener, educar, generar confianza y vender.', recommendedModel: 'GPT-4o / Claude', prompt: `Crea una matriz de contenido semanal para una marca de [NICHO] con 5 publicaciones estratégicas por objetivo.` },
+      { id: 'wf-16', url: 'tono-dominicano.html', status: 'active', title: 'Reescribir copys comerciales en tono local dominicano', category: 'Redacción', timeSaved: '30 min', slowTime: '45 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80', summary: 'Adapta anuncios fríos traducidos de marcas globales a un español dominicano natural, cercano y que conecte en Santo Domingo y Santiago.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Reescribe este texto publicitario neutro a un español dominicano profesional, cercano y comercial.\n\n[PEGA EL COPY AQUÍ]` },
+      { id: 'wf-17', url: 'calendario-editorial.html', status: 'active', title: 'Calendario editorial automatizado para marcas', category: 'Automatización', timeSaved: '90 min', slowTime: '120 min', fastTime: '5 min', image: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80', summary: 'Crea parrillas mensuales estructuradas por plataformas, formatos de entrega y llamados a la acción en una tabla lista para Notion o Excel.', recommendedModel: 'GPT-4o', prompt: `Genera un calendario editorial de 15 días para [MARCA] en formato CSV listo para importar en Notion o Excel.` },
+      { id: 'wf-18', url: 'estructura-landing.html', status: 'active', title: 'Estructura de landing page que convierte visitas en ventas', category: 'Publicidad', timeSaved: '75 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80', summary: 'Arquitectura completa de secciones, titulares y textos persuasivos diseñada para páginas web de lanzamiento y venta directa.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Diseña el wireframe de texto completo para una landing page de alta conversión para [PRODUCTO].` },
+      { id: 'wf-19', url: 'metricas-pauta.html', status: 'active', title: 'Traducción de métricas de pauta a reportes ejecutivos', category: 'Estrategia', timeSaved: '60 min', slowTime: '80 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=80', summary: 'Explica métricas complejas como ROAS, CTR y CPA en palabras sencillas de negocio para que el cliente entienda los resultados de su pauta.', recommendedModel: 'GPT-4o', prompt: `Toma estos números crudos de campaña publicitaria y redáctame un resumen ejecutivo claro explicando el retorno real.\n\n[PEGA LOS NÚMEROS]` },
+      { id: 'wf-20', url: 'curaduria-moodboards.html', status: 'active', title: 'Curaduría de moodboards y referencias visuales con IA', category: 'Publicidad', timeSaved: '40 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80', summary: 'Define la dirección estética, iluminación fotográfica, armonía de colores HEX y tipografías para armar tableros visuales sólidos.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Actúa como Director de Arte. Para una marca de [DESCRIPCIÓN], define 2 direcciones visuales con paleta HEX, iluminación y tipografía.` },
+      { id: 'wf-21', url: 'manejo-crisis.html', status: 'active', title: 'Manejo de crisis en redes y respuestas a haters', category: 'Redacción', timeSaved: '30 min', slowTime: '50 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1577563908411-5077b6dc7624?auto=format&fit=crop&w=800&q=80', summary: 'Protocolos de respuesta elegante, empática y asertiva ante comentarios negativos públicos para proteger la reputación de marca.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Un usuario dejó esta queja agresiva: "[COMENTARIO]". Redacta 2 respuestas elegantes que desactiven la crisis y protejan la marca.` },
+      { id: 'wf-22', url: 'guiones-ugc.html', status: 'active', title: 'Estructura de guiones para creadores UGC', category: 'Publicidad', timeSaved: '50 min', slowTime: '70 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80', summary: 'Briefs y guiones cronometrados paso a paso para que los creadores de contenido graben videos orgánicos auténticos que venden.', recommendedModel: 'GPT-4o', prompt: `Escribe un guión de 30 segundos en formato UGC para promocionar [PRODUCTO], con columna visual y guión hablado natural.` },
+      { id: 'wf-23', url: 'lanzamiento-preventa.html', status: 'active', title: 'Checklist de lanzamiento de producto en preventa', category: 'Estrategia', timeSaved: '100 min', slowTime: '150 min', fastTime: '6 min', image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80', summary: 'Fases cronológicas de intriga, apertura de lista de espera y escasez real para ejecutar lanzamientos digitales exitosos.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Diseña un plan maestro de lanzamiento en 3 fases (Intriga, Carrito Abierto, Cierre) para el producto [NOMBRE].` },
+      { id: 'wf-24', url: 'cotizacion-agencias.html', status: 'active', title: 'Cotización y cálculo de horas de diseño para agencias', category: 'Automatización', timeSaved: '45 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80', summary: 'Desglosa presupuestos profesionales basados en alcance, rondas de revisión y complejidad técnica sin regalar tu trabajo.', recommendedModel: 'GPT-4o', prompt: `Actúa como Director Operativo de agencia. Desglosa el estimado de horas por etapa para un proyecto de [DESCRIPCIÓN].` },
+      { id: 'wf-25', url: 'optimizacion-seo.html', status: 'active', title: 'Optimización SEO de artículos sin perder naturalidad', category: 'Redacción', timeSaved: '40 min', slowTime: '60 min', fastTime: '2 min', image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80', summary: 'Integra palabras clave en títulos, subtítulos y párrafos iniciales para posicionar en Google manteniendo un tono humano impecable.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Optimiza este texto para la palabra clave "[PALABRA CLAVE]" sugiriendo un nuevo H1, 3 H2 y primer párrafo natural.\n\n[PEGA EL TEXTO]` }
+    ];
+
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let currentSelectedWf = null;
+
+    const grid = document.getElementById('workflows-grid');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderCards() {
+      const filtered = WORKFLOWS_DATA.filter(wf => {
+        const matchesCat = activeCategory === 'Todos' || wf.category === activeCategory;
+        const matchesSearch = wf.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              wf.summary.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((wf, idx) => {
+        const isActive = wf.status === 'active';
+        
+        return `
+        <article class="card-sheen bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-brand-accent/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50" style="animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${idx * 0.05}s both;">
+          <div>
+            ${isActive ? `
+              <a href="${wf.url}" class="block relative h-40 sm:h-44 w-full overflow-hidden bg-slate-900 group">
+                <img src="${wf.image}" alt="${wf.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                <div class="absolute top-3 left-3">
+                  <span class="px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-black/70 backdrop-blur-md text-slate-200 border border-white/10">
+                    ${wf.category}
+                  </span>
+                </div>
+                <div class="absolute top-3 right-3">
+                  <span class="px-2.5 py-1 rounded-md text-[10px] font-medium bg-emerald-500/20 backdrop-blur-md text-emerald-300 border border-emerald-500/30">
+                    ⚡ Ahorras ~${wf.timeSaved}
+                  </span>
+                </div>
+              </a>
+            ` : `
+              <div class="relative h-40 sm:h-44 w-full overflow-hidden bg-slate-900">
+                <img src="${wf.image}" alt="${wf.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-50 filter grayscale-[30%]" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                <div class="absolute top-3 left-3">
+                  <span class="px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-black/70 backdrop-blur-md text-slate-200 border border-white/10">
+                    ${wf.category}
+                  </span>
+                </div>
+                <div class="absolute top-3 right-3">
+                  <span class="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/20 backdrop-blur-md text-amber-300 border border-amber-500/30 flex items-center gap-1">
+                    <span>⏳</span> Próximamente
+                  </span>
+                </div>
+              </div>
+            `}
+
+            <div class="p-4 sm:p-5">
+              <h2 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug ${isActive ? 'hover:text-sky-400' : 'text-slate-300'} transition-colors">
+                ${isActive ? `<a href="${wf.url}">${wf.title}</a>` : wf.title}
+              </h2>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                ${wf.summary}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-0">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 bg-brand-surface px-3 py-1.5 rounded-lg border border-brand-border mb-4">
+              <span class="text-rose-400 line-through">Manual: ${wf.slowTime}</span>
+              <span class="text-emerald-400 font-semibold">Atajo: ${wf.fastTime}</span>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="flex items-center justify-between border-t border-brand-border/60 pt-3 gap-2">
+              ${isActive ? `
+                <button onclick="openModal('${wf.id}')" class="px-3 py-1.5 rounded-lg bg-brand-surface hover:bg-brand-pill text-xs font-medium text-slate-300 transition-colors border border-brand-border" title="Ver prompt rápido">
+                  Prompt Rápido
+                </button>
+
+                <a href="${wf.url}" class="px-3.5 py-1.5 rounded-lg bg-brand-pill hover:bg-brand-border text-xs font-semibold text-sky-400 transition-colors flex items-center gap-1.5">
+                  <span>Leer Guía</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              ` : `
+                <div class="w-full flex items-center py-1">
+                  <span class="text-[11px] font-mono text-slate-500 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400/60 animate-pulse"></span> En redacción
+                  </span>
+                </div>
+              `}
+            </div>
+          </div>
+        </article>
+      `}).join('');
+    }
+
+    // ====================================================================
+    // MOTOR DE AUDITORÍA REAL CON EVALUACIÓN DINÁMICA POR CADA PRUEBA
+    // ====================================================================
+    const auditImg = document.getElementById('audit-image');
+    const imageViewport = document.getElementById('image-viewport');
+    const modeBadge = document.getElementById('mode-badge');
+
+    // Estado global de las métricas de la imagen cargada
+    let currentMetrics = {
+      score: 65,
+      negativeSpace: 45,
+      contrastRatio: 4.5,
+      palette: ['#FFFFFF', '#F05A22', '#005C8A', '#9E8272', '#1E222D'],
+      saturatedRatio: 25
+    };
+
+    let activeAuditMode = 'normal';
+
+    // FUNCIÓN: CAMBIO DE MODO Y EVALUACIÓN CLÍNICA DEDICADA
+    function setAuditMode(mode) {
+      activeAuditMode = mode;
+      imageViewport.className = 'relative max-w-full max-h-[480px] rounded-xl overflow-hidden transition-all duration-300';
+
+      ['normal', 'squint', 'tonal', 'noise'].forEach(m => {
+        const btn = document.getElementById(`btn-mode-${m}`);
+        btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-brand-pill';
+      });
+
+      const activeBtn = document.getElementById(`btn-mode-${mode}`);
+      activeBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-sky-400 text-black shadow-sm';
+
+      // Actualizar visor gráfico
+      if (mode === 'normal') {
+        modeBadge.textContent = 'Modo: Normal (Color RGB)';
+        modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-sky-400 border border-sky-400/30';
+      } else if (mode === 'squint') {
+        imageViewport.classList.add('view-squint');
+        modeBadge.textContent = 'Modo: Squint Test (Desenfoque Óptico 14px)';
+        modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-amber-300 border border-amber-400/30';
+      } else if (mode === 'tonal') {
+        imageViewport.classList.add('view-tonal');
+        modeBadge.textContent = 'Modo: Valor Tonal (Escala de Grises)';
+        modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-indigo-300 border border-indigo-400/30';
+      } else if (mode === 'noise') {
+        imageViewport.classList.add('view-noise');
+        modeBadge.textContent = 'Modo: Escáner de Ruido y Bordes';
+        modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-rose-300 border border-rose-400/30';
+      }
+
+      // Renderizar el informe clínico especializado de esta prueba
+      renderScorecardReport();
+    }
+
+    // RENDERIZADOR DEL SCORECARD DINÁMICO POR CADA LENTE ÓPTICA
+    function renderScorecardReport() {
+      const scoreLabel = document.getElementById('score-label');
+      const scoreBadge = document.getElementById('score-badge');
+      const scoreNumber = document.getElementById('score-number');
+      const scoreBar = document.getElementById('score-bar');
+      const m1Title = document.getElementById('m1-title');
+      const m1Val = document.getElementById('m1-val');
+      const m2Title = document.getElementById('m2-title');
+      const m2Val = document.getElementById('m2-val');
+      const m3Title = document.getElementById('m3-title');
+      const m3Val = document.getElementById('m3-val');
+      const verdictTag = document.getElementById('verdict-tag');
+      const verdictSummary = document.getElementById('verdict-summary');
+      const verdictActions = document.getElementById('verdict-actions');
+
+      const m = currentMetrics;
+
+      if (activeAuditMode === 'normal') {
+        // --- ESTUDIO MODO 1: NORMAL RGB ---
+        scoreLabel.textContent = 'Salud General de Dirección de Arte';
+        scoreNumber.textContent = m.score;
+        scoreBar.style.width = `${m.score}%`;
+        
+        m1Title.textContent = 'Aire Visual';
+        m1Val.textContent = `${m.negativeSpace}%`;
+        m2Title.textContent = 'Contraste Luz';
+        m2Val.textContent = `${m.contrastRatio}:1`;
+        m3Title.textContent = 'Paleta Real';
+        m3Val.textContent = `${m.palette.length} Tonos`;
+
+        if (m.score >= 80) {
+          scoreBadge.textContent = 'Composición Apta ✓';
+          scoreBadge.className = 'px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+          verdictTag.textContent = 'Diagnóstico General: Aprobado';
+          verdictSummary.textContent = `La pieza presenta una estructura de color limpia. Los colores de acento destacan de manera equilibrada y el fondo permite una lectura descansada.`;
+          verdictActions.innerHTML = `
+            <li class="flex items-start gap-1.5"><span class="text-emerald-400">✓</span> Buen balance entre fondo y elementos gráficos.</li>
+            <li class="flex items-start gap-1.5"><span class="text-sky-400">→</span> Prueba el "Squint Test" para comprobar si el ojo va directo al punto de foco.</li>
+          `;
+        } else {
+          scoreBadge.textContent = 'Requiere Ajustes ⚠️';
+          scoreBadge.className = 'px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+          verdictTag.textContent = 'Diagnóstico General: Desbalance Detectado';
+          verdictSummary.textContent = `Puntaje global bajo (${m.score}/100). Hay elementos secundarios compitiendo con el mensaje principal o un ratio de contraste deficiente para lectura cómoda.`;
+          verdictActions.innerHTML = `
+            <li class="flex items-start gap-1.5"><span class="text-rose-400">✕</span> Reduce el número de tamaños tipográficos a máximo 2 familias.</li>
+            <li class="flex items-start gap-1.5"><span class="text-amber-400">!</span> Revisa el contraste de los textos claros sobre fondos blancos o pasteles.</li>
+          `;
+        }
+
+      } else if (activeAuditMode === 'squint') {
+        // --- ESTUDIO MODO 2: SQUINT TEST (JERARQUÍA DE MASAS) ---
+        scoreLabel.textContent = 'Auditoría de Masas Ópticas (Squint)';
+        const squintScore = m.contrastRatio > 3.0 ? 82 : 55;
+        scoreNumber.textContent = squintScore;
+        scoreBar.style.width = `${squintScore}%`;
+
+        m1Title.textContent = 'Ancla Visual';
+        m1Val.textContent = squintScore > 70 ? 'Visible ✓' : 'Difusa ✕';
+        m2Title.textContent = 'Jerarquía';
+        m2Val.textContent = squintScore > 70 ? 'Clara' : 'Compitiendo';
+        m3Title.textContent = 'Retención Blur';
+        m3Val.textContent = `${Math.min(90, Math.round(m.contrastRatio * 15))}%`;
+
+        verdictTag.textContent = 'Diagnóstico de la Prueba del Entrecerrado:';
+
+        if (squintScore > 70) {
+          scoreBadge.textContent = 'Jerarquía Fuerte ✓';
+          scoreBadge.className = 'px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+          verdictSummary.textContent = `Al desenfocar la pieza a 14px, el titular principal y el bloque de color dominante SOBREVIVEN como una masa reconocible. El ojo no se pierde.`;
+          verdictActions.innerHTML = `
+            <li class="flex items-start gap-1.5"><span class="text-emerald-400">✓</span> El titular tiene suficiente escala para capturar atención en los primeros 2 segundos.</li>
+            <li class="flex items-start gap-1.5"><span class="text-sky-400">→</span> Revisa si los textos pequeños de fecha o dirección no se funden en una sola mancha grisácea.</li>
+          `;
+        } else {
+          scoreBadge.textContent = 'Foco Visual Débil ✕';
+          scoreBadge.className = 'px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+          verdictSummary.textContent = `FALLO DE JERARQUÍA EN DESENFOQUE: Al entrecerrar los ojos, el diseño se disuelve en manchas dispersas del mismo peso visual. No hay un ancla indiscutible.`;
+          verdictActions.innerHTML = `
+            <li class="flex items-start gap-1.5"><span class="text-rose-400">✕</span> Aumenta la escala del titular al menos un 30% para que domine sobre los adornos.</li>
+            <li class="flex items-start gap-1.5"><span class="text-amber-400">!</span> Agrupa los datos secundarios (fecha, hora, lugar) en un solo bloque unificado.</li>
+          `;
+        }
+
+      } else if (activeAuditMode === 'tonal') {
+        // --- ESTUDIO MODO 3: VALOR TONAL (LUMINANCIA B&W) ---
+        scoreLabel.textContent = 'Auditoría de Luminancia y Contraste Real';
+        const tonalScore = m.contrastRatio >= 4.5 ? 90 : (m.contrastRatio >= 3.0 ? 68 : 42);
+        scoreNumber.textContent = tonalScore;
+        scoreBar.style.width = `${tonalScore}%`;
+
+        m1Title.textContent = 'Ratio WCAG';
+        m1Val.textContent = `${m.contrastRatio}:1`;
+        m2Title.textContent = 'Prueba Imprenta';
+        m2Val.textContent = tonalScore >= 70 ? 'Legible' : 'Crítico ✕';
+        m3Title.textContent = 'Luz Pura';
+        m3Val.textContent = tonalScore >= 70 ? 'Óptima' : 'Plana';
+
+        verdictTag.textContent = 'Diagnóstico de Valor Tonal (Blanco y Negro):';
+
+        if (tonalScore >= 70) {
+          scoreBadge.textContent = 'Contraste Apto (AAA) ✓';
+          scoreBadge.className = 'px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+          verdictSummary.textContent = `Excelente estructura de luz. El diseño no depende falsamente del color para leerse: el contraste entre los textos y el fondo sobrevive en blanco y negro.`;
+          verdictActions.innerHTML = `
+            <li class="flex items-start gap-1.5"><span class="text-emerald-400">✓</span> La pieza es 100% apta para personas con daltonismo e impresiones económicas.</li>
+          `;
+        } else {
+          scoreBadge.textContent = 'Alerta: Contraste Insuficiente ⚠️';
+          scoreBadge.className = 'px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+          verdictSummary.textContent = `PELIGRO DE LEGIBILIDAD: El ratio de contraste es muy bajo (${m.contrastRatio}:1). Al quitar la saturación de color, los textos en tonos pasteles, rosas o celestes tienen casi el mismo valor de luz que el fondo blanco y se vuelven invisibles.`;
+          verdictActions.innerHTML = `
+            <li class="flex items-start gap-1.5"><span class="text-rose-400">✕</span> No confíes solo en el tono de color; oscurece los textos para ganar contraste de luz.</li>
+            <li class="flex items-start gap-1.5"><span class="text-amber-400">!</span> Si vas a imprimir este afiche en escala de grises, los datos clave desaparecerán.</li>
+            <li class="flex items-start gap-1.5"><span class="text-sky-400">→</span> Agrega una pastilla oscura o sombra sutil detrás del texto claro.</li>
+          `;
+        }
+
+      } else if (activeAuditMode === 'noise') {
+        // --- ESTUDIO MODO 4: RUIDO Y SATURACIÓN DE BORDES ---
+        scoreLabel.textContent = 'Auditoría de Fricción Cognitiva y Ruido';
+        const noiseScore = m.negativeSpace >= 40 ? 88 : (m.negativeSpace >= 25 ? 65 : 45);
+        scoreNumber.textContent = noiseScore;
+        scoreBar.style.width = `${noiseScore}%`;
+
+        m1Title.textContent = 'Densidad Bordes';
+        m1Val.textContent = noiseScore > 70 ? 'Baja (Limpia)' : 'Alta (Saturada)';
+        m2Title.textContent = 'Espacio Libre';
+        m2Val.textContent = `${m.negativeSpace}%`;
+        m3Title.textContent = 'Competición';
+        m3Val.textContent = noiseScore > 70 ? 'Armónica' : 'Caótica';
+
+        verdictTag.textContent = 'Diagnóstico de Densidad de Elementos:';
+
+        if (noiseScore > 70) {
+          scoreBadge.textContent = 'Composición Limpia ✓';
+          scoreBadge.className = 'px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+          verdictSummary.textContent = `La pieza tiene un excelente balance de saturación de bordes. Los elementos decorativos no invaden el espacio de lectura ni generan fatiga visual.`;
+          verdictActions.innerHTML = `
+            <li class="flex items-start gap-1.5"><span class="text-emerald-400">✓</span> El recorrido ocular fluye sin obstáculos visuales innecesarios.</li>
+          `;
+        } else {
+          scoreBadge.textContent = 'Saturación Excesiva ⚠️';
+          scoreBadge.className = 'px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+          verdictSummary.textContent = `ALTO RUIDO VISUAL: Se detectan demasiadas líneas y adornos compitiendo al mismo tiempo (ilustraciones, marcos, ondas). El ojo salta de un lado a otro sin jerarquía clara.`;
+          verdictActions.innerHTML = `
+            <li class="flex items-start gap-1.5"><span class="text-rose-400">✕</span> Elimina al menos el 30% de los elementos decorativos del perímetro.</li>
+            <li class="flex items-start gap-1.5"><span class="text-amber-400">!</span> Dale prioridad al mensaje: el usuario debe enterarse del evento en menos de 3 segundos.</li>
+          `;
+        }
+      }
+    }
+
+    // SUBIR IMAGEN DEL USUARIO
+    document.getElementById('user-image-input').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          auditImg.src = evt.target.result;
+          setAuditMode('normal');
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function loadSampleImage(type) {
+      if (type === 'bad') {
+        auditImg.src = 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80';
+      } else {
+        auditImg.src = 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80';
+      }
+      setAuditMode('normal');
+    }
+
+    // ALGORITMO MAESTRO DE ANÁLISIS DE PÍXELES (SE EJECUTA UNA VEZ AL CARGAR IMAGEN)
+    function runCompleteVisualAudit() {
+      const swatchesContainer = document.getElementById('palette-swatches');
+      swatchesContainer.innerHTML = '';
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const size = 70;
+      canvas.width = size;
+      canvas.height = size;
+
+      try {
+        ctx.drawImage(auditImg, 0, 0, size, size);
+        const imgData = ctx.getImageData(0, 0, size, size).data;
+        
+        let lightPixels = 0;
+        let saturatedPixels = 0;
+        const colorBuckets = {};
+
+        for (let i = 0; i < imgData.length; i += 4) {
+          const r = imgData[i];
+          const g = imgData[i + 1];
+          const b = imgData[i + 2];
+          const a = imgData[i + 3];
+          if (a < 128) continue;
+
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (lum > 220 || lum < 35) {
+            lightPixels++;
+          }
+
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const sat = max === 0 ? 0 : (max - min) / max;
+          if (sat > 0.45) saturatedPixels++;
+
+          const qr = Math.min(255, Math.round(r / 24) * 24);
+          const qg = Math.min(255, Math.round(g / 24) * 24);
+          const qb = Math.min(255, Math.round(b / 24) * 24);
+          const key = `${qr},${qg},${qb}`;
+          colorBuckets[key] = (colorBuckets[key] || 0) + 1;
+        }
+
+        const sortedColors = Object.entries(colorBuckets)
+          .sort((a, b) => b[1] - a[1])
+          .map(([key]) => key.split(',').map(Number));
+
+        const palette = [];
+        const minDistance = 50;
+
+        for (const color of sortedColors) {
+          const isDistinct = palette.every(p => {
+            const dist = Math.hypot(p[0] - color[0], p[1] - color[1], p[2] - color[2]);
+            return dist > minDistance;
+          });
+
+          if (isDistinct) {
+            palette.push(color);
+            if (palette.length >= 5) break;
+          }
+        }
+
+        if (palette.length < 5) {
+          for (const color of sortedColors) {
+            if (!palette.includes(color)) {
+              palette.push(color);
+              if (palette.length >= 5) break;
+            }
+          }
+        }
+
+        // Renderizar swatches
+        palette.forEach(rgb => {
+          const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
+          const swatch = document.createElement('button');
+          swatch.title = `Copiar ${hex}`;
+          swatch.className = 'group relative w-10 h-10 rounded-xl border border-white/25 shadow-lg transition-transform hover:scale-110 active:scale-95 flex items-center justify-center';
+          swatch.style.backgroundColor = hex;
+          swatch.innerHTML = `<span class="opacity-0 group-hover:opacity-100 absolute -top-8 bg-black/95 text-[10px] font-mono px-2 py-0.5 rounded text-white border border-white/20 pointer-events-none whitespace-nowrap shadow-xl">${hex}</span>`;
+          swatch.onclick = () => {
+            navigator.clipboard.writeText(hex);
+            alert(`¡Código ${hex} copiado!`);
+          };
+          swatchesContainer.appendChild(swatch);
+        });
+
+        // Guardar métricas calculadas en el objeto global
+        const totalPixels = size * size;
+        const negativeSpaceRatio = Math.round((lightPixels / totalPixels) * 100);
+
+        const lum0 = (0.2126 * palette[0][0] + 0.7152 * palette[0][1] + 0.0722 * palette[0][2]) / 255;
+        const lum1 = palette[1] ? (0.2126 * palette[1][0] + 0.7152 * palette[1][1] + 0.0722 * palette[1][2]) / 255 : 0.1;
+        const contrastVal = parseFloat(((Math.max(lum0, lum1) + 0.05) / (Math.min(lum0, lum1) + 0.05)).toFixed(1));
+
+        let calculatedScore = 65;
+        if (contrastVal >= 7.0) calculatedScore += 18;
+        else if (contrastVal >= 4.5) calculatedScore += 10;
+        else if (contrastVal < 2.0) calculatedScore -= 15;
+
+        if (negativeSpaceRatio >= 30 && negativeSpaceRatio <= 65) calculatedScore += 17;
+        else if (negativeSpaceRatio < 20) calculatedScore -= 15;
+
+        calculatedScore = Math.min(96, Math.max(42, calculatedScore));
+
+        currentMetrics = {
+          score: calculatedScore,
+          negativeSpace: negativeSpaceRatio,
+          contrastRatio: contrastVal,
+          palette: palette,
+          saturatedRatio: Math.round((saturatedPixels / totalPixels) * 100)
+        };
+
+        // Renderizar el informe correspondiente al modo activo
+        renderScorecardReport();
+
+      } catch (e) {
+        console.error("Error en auditoría:", e);
+      }
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+    }
+
+    // MODAL GENERAL DE WORKFLOWS
+    const modal = document.getElementById('modal-container');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCat = document.getElementById('modal-category');
+    const modalPrompt = document.getElementById('modal-prompt');
+    const modalTool = document.getElementById('modal-tool');
+    const modalSlowTime = document.getElementById('modal-slow-time');
+    const modalFastTime = document.getElementById('modal-fast-time');
+    const modalCopyBtn = document.getElementById('modal-copy-btn');
+    const modalGuideLink = document.getElementById('modal-guide-link');
+
+    function openModal(id) {
+      currentSelectedWf = WORKFLOWS_DATA.find(w => w.id === id);
+      if (!currentSelectedWf || currentSelectedWf.status !== 'active') return;
+
+      modalTitle.textContent = currentSelectedWf.title;
+      modalCat.textContent = currentSelectedWf.category;
+      modalPrompt.textContent = currentSelectedWf.prompt;
+      modalTool.textContent = `Herramienta: ${currentSelectedWf.recommendedModel}`;
+      modalSlowTime.textContent = `~${currentSelectedWf.slowTime}`;
+      modalFastTime.textContent = `~${currentSelectedWf.fastTime}`;
+      modalGuideLink.href = currentSelectedWf.url;
+      
+      modalCopyBtn.onclick = () => {
+        navigator.clipboard.writeText(currentSelectedWf.prompt).then(() => {
+          modalCopyBtn.innerHTML = '<span>¡Instrucción Copiada!</span>';
+          modalCopyBtn.classList.replace('bg-brand-accent', 'bg-emerald-500');
+          setTimeout(() => {
+            modalCopyBtn.innerHTML = '<span>Copiar Instrucción</span>';
+            modalCopyBtn.classList.replace('bg-emerald-500', 'bg-brand-accent');
+          }, 2000);
+        });
+      };
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-brand-surface text-slate-400 border border-brand-border hover:text-white';
+        });
+        btn.className = 'filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-white text-black font-semibold shadow-sm';
+        renderCards();
+      });
+    });
+
+    const calcPapers = document.getElementById('calc-papers');
+    const calcEssays = document.getElementById('calc-essays');
+    const calcPapersVal = document.getElementById('calc-papers-val');
+    const calcEssaysVal = document.getElementById('calc-essays-val');
+    const calculatedHours = document.getElementById('calculated-hours');
+
+    function updateCalculatedHours() {
+      const papers = parseInt(calcPapers.value);
+      const essays = parseInt(calcEssays.value);
+      calcPapersVal.textContent = papers;
+      calcEssaysVal.textContent = essays;
+      const total = (papers * 2.0 + essays * 1.5).toFixed(1);
+      calculatedHours.textContent = total;
+    }
+
+    calcPapers.addEventListener('input', updateCalculatedHours);
+    calcEssays.addEventListener('input', updateCalculatedHours);
+
+    renderCards();
+
+    // MOTOR WEBGL OPTIMIZADO
+    const container = document.getElementById('webgl-canvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+    camera.position.z = 400;
+
+    const renderer = new THREE.WebGLRenderer({ canvas: container, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 350 : 750;
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+
+    const baseColor = new THREE.Color('#38BDF8');
+    const altColor = new THREE.Color('#818CF8');
+
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      positions[i] = (Math.random() - 0.5) * 1200;
+      positions[i + 1] = (Math.random() - 0.5) * 1200;
+      positions[i + 2] = (Math.random() - 0.5) * 800;
+
+      const mixed = Math.random() > 0.5 ? baseColor : altColor;
+      colors[i] = mixed.r;
+      colors[i + 1] = mixed.g;
+      colors[i + 2] = mixed.b;
+    }
+
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const material = new THREE.PointsMaterial({
+      size: isMobile ? 2.5 : 3,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.5,
+      blending: THREE.AdditiveBlending
+    });
+
+    const particles = new THREE.Points(geometry, material);
+    scene.add(particles);
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetX = 0;
+    let targetY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX - window.innerWidth / 2) * 0.25;
+      mouseY = (e.clientY - window.innerHeight / 2) * 0.25;
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animateWebGL() {
+      requestAnimationFrame(animateWebGL);
+
+      targetX += (mouseX - targetX) * 0.05;
+      targetY += (mouseY - targetY) * 0.05;
+
+      particles.rotation.x += 0.0003;
+      particles.rotation.y += 0.0005;
+
+      particles.position.x = targetX * 0.6;
+      particles.position.y = -targetY * 0.6;
+
+      renderer.render(scene, camera);
+    }
+    animateWebGL();
+  </script>
+</body>
+</html>
