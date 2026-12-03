@@ -146,15 +146,16 @@
 
       <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-slate-400">
         <a href="#estudio-composicion" class="hover:text-white transition-colors">Scanner de Composición</a>
-        <a href="#catalogo" class="hover:text-white transition-colors">Catálogo</a>
+        <a href="#catalogo" class="hover:text-white transition-colors">Catálogo (25)</a>
         <a href="#calculadora" class="hover:text-white transition-colors">Calculadora</a>
         <a href="#manifiesto" class="hover:text-white transition-colors">Manifiesto</a>
+        <button onclick="openBrandModal()" class="text-sky-400 hover:text-sky-300 font-semibold transition-colors">Identidad de Marca</button>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-4">
         <div class="hidden sm:flex items-center gap-2 border border-brand-border bg-brand-pill px-3 py-1 rounded-full text-[11px] font-medium text-slate-300">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Actualizado semanalmente</span>
+          <span>25 Protocolos Activos</span>
         </div>
         <a href="#catalogo" class="text-xs font-bold px-3.5 sm:px-4 py-2 rounded-xl bg-white text-black hover:bg-sky-400 hover:text-black transition-all shadow-sm">
           Explorar
@@ -194,7 +195,7 @@
           Probar Scanner de Composición en Vivo ⚡
         </a>
         <a href="#catalogo" class="px-6 sm:px-7 py-3.5 rounded-xl bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-white/20 transition-all active:scale-95 text-center">
-          Ver Catálogo de Atajos
+          Ver Catálogo (25 Atajos)
         </a>
       </div>
     </div>
@@ -495,7 +496,7 @@
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER CON ACCESO DIRECTO AL MANUAL DE IDENTIDAD -->
   <footer class="border-t border-brand-border/60 bg-brand-surface/40 py-10 relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6 text-xs text-slate-500 text-center md:text-left">
       <div class="flex items-center gap-2 sm:gap-3">
@@ -503,13 +504,96 @@
         <span>—</span>
         <span>Herramientas prácticas de IA para creativos</span>
       </div>
-      <div class="flex items-center gap-3">
-        <span>Sin registros</span>
+      <div class="flex flex-wrap justify-center items-center gap-3">
+        <button onclick="openBrandModal()" class="text-sky-400 hover:text-sky-300 font-semibold underline underline-offset-4 transition-colors">
+          📐 Ver Manual de Identidad Gráfica
+        </button>
+        <span class="h-1 w-1 rounded-full bg-slate-700"></span>
+        <span>25 Protocolos Activos</span>
         <span class="h-1 w-1 rounded-full bg-slate-700"></span>
         <span>100% de libre acceso</span>
       </div>
     </div>
   </footer>
+
+  <!-- MODAL: MINI-MANUAL DE IDENTIDAD VISUAL (SISTEMA GRÁFICO) -->
+  <div id="brand-system-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      
+      <div class="flex justify-between items-start pb-4 mb-6 border-b border-brand-border">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-semibold">Documentación de Diseño</span>
+          <h3 class="text-xl font-bold text-white mt-1">Sistema de Identidad Visual — El Atajo</h3>
+        </div>
+        <button onclick="closeBrandModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-brand-card">✕</button>
+      </div>
+
+      <div class="space-y-8">
+        <!-- 1. CONSTRUCCIÓN DEL ISOTIPO -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center p-5 rounded-2xl bg-brand-card border border-brand-border">
+          <div class="sm:col-span-4 flex items-center justify-center p-6 rounded-xl bg-[#07080A] border border-dashed border-sky-500/30 relative">
+            <div class="h-20 w-20 rounded-2xl bg-zinc-900 border border-brand-border flex items-center justify-center shadow-2xl relative">
+              <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 19L19 5M19 5H9M19 5V15" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="absolute bottom-2 right-2 text-[9px] font-mono text-sky-400/70">45° Vector</span>
+          </div>
+          <div class="sm:col-span-8 space-y-2">
+            <h4 class="text-sm font-bold text-white">01. Concepto y Geometría del Isotipo</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Contenedor <em>squircle</em> (curvatura continua tipo Apple) que encierra un vector diagonal estricto a <strong>45° de elevación</strong>. Simboliza cortar el camino largo en línea recta, progreso inmediato y precisión técnica. Escalable desde 16px (Favicon) hasta gran formato.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. PALETA CROMÁTICA OFICIAL -->
+        <div>
+          <h4 class="text-sm font-bold text-white mb-3">02. Sistema Cromático (Alto Contraste Nocturno)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-brand-card border border-brand-border">
+              <div class="w-full h-10 rounded-lg bg-[#0B0C0E] border border-white/10 mb-2"></div>
+              <div class="text-xs font-bold text-white font-mono">#0B0C0E</div>
+              <div class="text-[10px] text-slate-400">Obsidiana (Base)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-brand-card border border-brand-border">
+              <div class="w-full h-10 rounded-lg bg-[#181B22] border border-white/10 mb-2"></div>
+              <div class="text-xs font-bold text-white font-mono">#181B22</div>
+              <div class="text-[10px] text-slate-400">Superficie Card</div>
+            </div>
+            <div class="p-3 rounded-xl bg-brand-card border border-brand-border">
+              <div class="w-full h-10 rounded-lg bg-[#38BDF8] mb-2"></div>
+              <div class="text-xs font-bold text-white font-mono">#38BDF8</div>
+              <div class="text-[10px] text-slate-400">Cian Eléctrico (Acción)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-brand-card border border-brand-border">
+              <div class="w-full h-10 rounded-lg bg-[#F1F5F9] mb-2"></div>
+              <div class="text-xs font-bold text-white font-mono">#F1F5F9</div>
+              <div class="text-[10px] text-slate-400">Texto (Ratio > 14:1)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. ESPÉCIMEN TIPOGRÁFICO -->
+        <div class="p-5 rounded-2xl bg-brand-card border border-brand-border space-y-4">
+          <h4 class="text-sm font-bold text-white">03. Arquitectura Tipográfica</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl bg-[#07080A] border border-brand-border/60">
+              <span class="text-[10px] font-mono text-sky-400 uppercase block mb-1">Titulares & Lectura</span>
+              <div class="text-xl font-extrabold text-white">Plus Jakarta Sans</div>
+              <div class="text-xs text-slate-400 mt-1">Geométrica humanista de alta legibilidad en pantallas (Pesos 400, 600, 800).</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#07080A] border border-brand-border/60">
+              <span class="text-[10px] font-mono text-emerald-400 uppercase block mb-1">Datos Técnicos & Métricas</span>
+              <div class="text-lg font-mono font-bold text-white">JetBrains Mono</div>
+              <div class="text-xs text-slate-400 mt-1">Monoespaciada de precisión para separar visualmente datos cuantitativos y códigos.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
   <!-- MODAL DE FLUJO COMPLETO -->
   <div id="modal-container" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-4">
@@ -564,8 +648,7 @@
   </div>
 
   <script>
-    // BASE DE DATOS MAESTRA: 25 PROTOCOLOS DESBLOQUEADOS CON IMÁGENES ÚNICAS
-    // BASE DE DATOS MAESTRA DEFINITIVA: LOS 25 PROTOCOLOS CONECTADOS A SU PROPIO ARCHIVO
+    // BASE DE DATOS MAESTRA DEFINITIVA: LOS 25 PROTOCOLOS DESBLOQUEADOS CON IMÁGENES ÚNICAS
     const WORKFLOWS_DATA = [
       { id: 'wf-01', url: 'auditoria-ensayos.html', status: 'active', title: 'Auditoría sin piedad de textos y propuestas', category: 'Redacción', timeSaved: '45 min', slowTime: '60 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80', summary: 'Encuentra las 3 debilidades de tu texto antes de presentarlo y blinda tu argumento contra objeciones de clientes o profesores.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Actúa como un evaluador implacable. Analiza de forma crítica este texto y dime sin rodeos cuáles son sus 3 puntos más débiles.\n\n[PEGA TU TEXTO AQUÍ]` },
       { id: 'wf-02', url: 'desmontar-papers.html', status: 'active', title: 'Desmontar estudios de mercado densos', category: 'Estrategia', timeSaved: '60 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80', summary: 'Extrae hallazgos, números clave y oportunidades de negocio de reportes de 30 páginas sin leer palabreo de relleno.', recommendedModel: 'Claude 3.5 Sonnet / GPT-4o', prompt: `Actúa como un analista de estrategia. Procesa el siguiente reporte y genera una tabla sinóptica con los hallazgos indispensables.\n\n[PEGA EL TEXTO AQUÍ]` },
@@ -618,47 +701,27 @@
       }
 
       emptyState.classList.add('hidden');
-      grid.innerHTML = filtered.map((wf, idx) => {
-        const isActive = wf.status === 'active';
-        
-        return `
-        <article class="card-sheen bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-brand-accent/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50" style="animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${idx * 0.05}s both;">
+      grid.innerHTML = filtered.map((wf, idx) => `
+        <article class="card-sheen bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-brand-accent/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50" style="animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${idx * 0.04}s both;">
           <div>
-            ${isActive ? `
-              <a href="${wf.url}" class="block relative h-40 sm:h-44 w-full overflow-hidden bg-slate-900 group">
-                <img src="${wf.image}" alt="${wf.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
-                <div class="absolute top-3 left-3">
-                  <span class="px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-black/70 backdrop-blur-md text-slate-200 border border-white/10">
-                    ${wf.category}
-                  </span>
-                </div>
-                <div class="absolute top-3 right-3">
-                  <span class="px-2.5 py-1 rounded-md text-[10px] font-medium bg-emerald-500/20 backdrop-blur-md text-emerald-300 border border-emerald-500/30">
-                    ⚡ Ahorras ~${wf.timeSaved}
-                  </span>
-                </div>
-              </a>
-            ` : `
-              <div class="relative h-40 sm:h-44 w-full overflow-hidden bg-slate-900">
-                <img src="${wf.image}" alt="${wf.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-50 filter grayscale-[30%]" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
-                <div class="absolute top-3 left-3">
-                  <span class="px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-black/70 backdrop-blur-md text-slate-200 border border-white/10">
-                    ${wf.category}
-                  </span>
-                </div>
-                <div class="absolute top-3 right-3">
-                  <span class="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/20 backdrop-blur-md text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                    <span>⏳</span> Próximamente
-                  </span>
-                </div>
+            <a href="${wf.url}" class="block relative h-40 sm:h-44 w-full overflow-hidden bg-slate-900 group">
+              <img src="${wf.image}" alt="${wf.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" loading="lazy">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+              <div class="absolute top-3 left-3">
+                <span class="px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-black/70 backdrop-blur-md text-slate-200 border border-white/10">
+                  ${wf.category}
+                </span>
               </div>
-            `}
+              <div class="absolute top-3 right-3">
+                <span class="px-2.5 py-1 rounded-md text-[10px] font-medium bg-emerald-500/20 backdrop-blur-md text-emerald-300 border border-emerald-500/30">
+                  ⚡ Ahorras ~${wf.timeSaved}
+                </span>
+              </div>
+            </a>
 
             <div class="p-4 sm:p-5">
-              <h2 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug ${isActive ? 'hover:text-sky-400' : 'text-slate-300'} transition-colors">
-                ${isActive ? `<a href="${wf.url}">${wf.title}</a>` : wf.title}
+              <h2 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug hover:text-sky-400 transition-colors">
+                <a href="${wf.url}">${wf.title}</a>
               </h2>
               <p class="text-slate-400 text-xs leading-relaxed mb-4">
                 ${wf.summary}
@@ -672,30 +735,21 @@
               <span class="text-emerald-400 font-semibold">Atajo: ${wf.fastTime}</span>
             </div>
 
-            <!-- BOTONES DE ACCIÓN -->
             <div class="flex items-center justify-between border-t border-brand-border/60 pt-3 gap-2">
-              ${isActive ? `
-                <button onclick="openModal('${wf.id}')" class="px-3 py-1.5 rounded-lg bg-brand-surface hover:bg-brand-pill text-xs font-medium text-slate-300 transition-colors border border-brand-border" title="Ver prompt rápido">
-                  Prompt Rápido
-                </button>
+              <button onclick="openModal('${wf.id}')" class="px-3 py-1.5 rounded-lg bg-brand-surface hover:bg-brand-pill text-xs font-medium text-slate-300 transition-colors border border-brand-border" title="Ver prompt rápido">
+                Prompt Rápido
+              </button>
 
-                <a href="${wf.url}" class="px-3.5 py-1.5 rounded-lg bg-brand-pill hover:bg-brand-border text-xs font-semibold text-sky-400 transition-colors flex items-center gap-1.5">
-                  <span>Leer Guía</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                  </svg>
-                </a>
-              ` : `
-                <div class="w-full flex items-center py-1">
-                  <span class="text-[11px] font-mono text-slate-500 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400/60 animate-pulse"></span> En redacción
-                  </span>
-                </div>
-              `}
+              <a href="${wf.url}" class="px-3.5 py-1.5 rounded-lg bg-brand-pill hover:bg-brand-border text-xs font-semibold text-sky-400 transition-colors flex items-center gap-1.5">
+                <span>Leer Guía</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
             </div>
           </div>
         </article>
-      `}).join('');
+      `).join('');
     }
 
     // ====================================================================
@@ -705,7 +759,6 @@
     const imageViewport = document.getElementById('image-viewport');
     const modeBadge = document.getElementById('mode-badge');
 
-    // Estado global de las métricas de la imagen cargada
     let currentMetrics = {
       score: 65,
       negativeSpace: 45,
@@ -716,7 +769,6 @@
 
     let activeAuditMode = 'normal';
 
-    // FUNCIÓN: CAMBIO DE MODO Y EVALUACIÓN CLÍNICA DEDICADA
     function setAuditMode(mode) {
       activeAuditMode = mode;
       imageViewport.className = 'relative max-w-full max-h-[480px] rounded-xl overflow-hidden transition-all duration-300';
@@ -729,7 +781,6 @@
       const activeBtn = document.getElementById(`btn-mode-${mode}`);
       activeBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-sky-400 text-black shadow-sm';
 
-      // Actualizar visor gráfico
       if (mode === 'normal') {
         modeBadge.textContent = 'Modo: Normal (Color RGB)';
         modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-sky-400 border border-sky-400/30';
@@ -747,11 +798,9 @@
         modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-rose-300 border border-rose-400/30';
       }
 
-      // Renderizar el informe clínico especializado de esta prueba
       renderScorecardReport();
     }
 
-    // RENDERIZADOR DEL SCORECARD DINÁMICO POR CADA LENTE ÓPTICA
     function renderScorecardReport() {
       const scoreLabel = document.getElementById('score-label');
       const scoreBadge = document.getElementById('score-badge');
@@ -770,7 +819,6 @@
       const m = currentMetrics;
 
       if (activeAuditMode === 'normal') {
-        // --- ESTUDIO MODO 1: NORMAL RGB ---
         scoreLabel.textContent = 'Salud General de Dirección de Arte';
         scoreNumber.textContent = m.score;
         scoreBar.style.width = `${m.score}%`;
@@ -803,7 +851,6 @@
         }
 
       } else if (activeAuditMode === 'squint') {
-        // --- ESTUDIO MODO 2: SQUINT TEST (JERARQUÍA DE MASAS) ---
         scoreLabel.textContent = 'Auditoría de Masas Ópticas (Squint)';
         const squintScore = m.contrastRatio > 3.0 ? 82 : 55;
         scoreNumber.textContent = squintScore;
@@ -837,7 +884,6 @@
         }
 
       } else if (activeAuditMode === 'tonal') {
-        // --- ESTUDIO MODO 3: VALOR TONAL (LUMINANCIA B&W) ---
         scoreLabel.textContent = 'Auditoría de Luminancia y Contraste Real';
         const tonalScore = m.contrastRatio >= 4.5 ? 90 : (m.contrastRatio >= 3.0 ? 68 : 42);
         scoreNumber.textContent = tonalScore;
@@ -871,7 +917,6 @@
         }
 
       } else if (activeAuditMode === 'noise') {
-        // --- ESTUDIO MODO 4: RUIDO Y SATURACIÓN DE BORDES ---
         scoreLabel.textContent = 'Auditoría de Fricción Cognitiva y Ruido';
         const noiseScore = m.negativeSpace >= 40 ? 88 : (m.negativeSpace >= 25 ? 65 : 45);
         scoreNumber.textContent = noiseScore;
@@ -905,7 +950,6 @@
       }
     }
 
-    // SUBIR IMAGEN DEL USUARIO
     document.getElementById('user-image-input').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (file) {
@@ -927,7 +971,6 @@
       setAuditMode('normal');
     }
 
-    // ALGORITMO MAESTRO DE ANÁLISIS DE PÍXELES (SE EJECUTA UNA VEZ AL CARGAR IMAGEN)
     function runCompleteVisualAudit() {
       const swatchesContainer = document.getElementById('palette-swatches');
       swatchesContainer.innerHTML = '';
@@ -998,7 +1041,6 @@
           }
         }
 
-        // Renderizar swatches
         palette.forEach(rgb => {
           const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
           const swatch = document.createElement('button');
@@ -1013,7 +1055,6 @@
           swatchesContainer.appendChild(swatch);
         });
 
-        // Guardar métricas calculadas en el objeto global
         const totalPixels = size * size;
         const negativeSpaceRatio = Math.round((lightPixels / totalPixels) * 100);
 
@@ -1039,7 +1080,6 @@
           saturatedRatio: Math.round((saturatedPixels / totalPixels) * 100)
         };
 
-        // Renderizar el informe correspondiente al modo activo
         renderScorecardReport();
 
       } catch (e) {
@@ -1050,6 +1090,20 @@
     function rgbToHex(r, g, b) {
       return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
     }
+
+    // MODAL MANUAL DE IDENTIDAD VISUAL
+    const brandModal = document.getElementById('brand-system-modal');
+    function openBrandModal() {
+      brandModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeBrandModal() {
+      brandModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    brandModal.addEventListener('click', (e) => {
+      if (e.target === brandModal) closeBrandModal();
+    });
 
     // MODAL GENERAL DE WORKFLOWS
     const modal = document.getElementById('modal-container');
@@ -1064,7 +1118,7 @@
 
     function openModal(id) {
       currentSelectedWf = WORKFLOWS_DATA.find(w => w.id === id);
-      if (!currentSelectedWf || currentSelectedWf.status !== 'active') return;
+      if (!currentSelectedWf) return;
 
       modalTitle.textContent = currentSelectedWf.title;
       modalCat.textContent = currentSelectedWf.category;
