@@ -56,6 +56,7 @@
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
     ::selection {
       background-color: #38BDF8;
@@ -75,6 +76,7 @@
       background: rgba(11, 12, 14, 0.85);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
     .card-sheen {
       position: relative;
@@ -100,19 +102,6 @@
     .card-sheen:hover::after {
       transform: rotate(25deg) translateY(100%);
     }
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .animate-fade-in-up {
-      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
     .view-squint {
       filter: blur(14px) contrast(110%);
     }
@@ -121,6 +110,114 @@
     }
     .view-noise {
       filter: invert(100%) contrast(200%) grayscale(100%);
+    }
+
+    /* ==============================================================
+       SISTEMA DE MODO CLARO (ESTÉTICA EDITORIAL SWISS PAPER)
+    ============================================================== */
+    html:not(.dark) body {
+      background-color: #F8FAFC !important;
+      color: #0F172A !important;
+    }
+    html:not(.dark) .glass-nav {
+      background: rgba(255, 255, 255, 0.9) !important;
+      border-color: #E2E8F0 !important;
+    }
+    html:not(.dark) main .bg-brand-surface,
+    html:not(.dark) main .bg-brand-surface\/60,
+    html:not(.dark) main .bg-brand-surface\/70,
+    html:not(.dark) footer.bg-brand-surface\/40,
+    html:not(.dark) #modal-container > div,
+    html:not(.dark) #brand-system-modal > div {
+      background-color: #FFFFFF !important;
+      border-color: #E2E8F0 !important;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08) !important;
+    }
+    html:not(.dark) main .bg-brand-card,
+    html:not(.dark) #modal-container .bg-brand-card,
+    html:not(.dark) #brand-system-modal .bg-brand-card {
+      background-color: #F8FAFC !important;
+      border-color: #E2E8F0 !important;
+    }
+    html:not(.dark) .bg-brand-pill {
+      background-color: #F1F5F9 !important;
+      border-color: #E2E8F0 !important;
+    }
+    html:not(.dark) .bg-\[\#07080A\],
+    html:not(.dark) .bg-black\/70,
+    html:not(.dark) .bg-zinc-900 {
+      background-color: #F1F5F9 !important;
+      border-color: #CBD5E1 !important;
+    }
+    html:not(.dark) .bg-zinc-800 {
+      background-color: #E2E8F0 !important;
+    }
+    html:not(.dark) .border-brand-border,
+    html:not(.dark) .border-brand-border\/80,
+    html:not(.dark) .border-brand-border\/60,
+    html:not(.dark) .border-brand-border\/40 {
+      border-color: #E2E8F0 !important;
+    }
+    html:not(.dark) header .text-white,
+    html:not(.dark) main .text-white,
+    html:not(.dark) #modal-container .text-white,
+    html:not(.dark) #brand-system-modal .text-white {
+      color: #0F172A !important;
+    }
+    html:not(.dark) #category-filters button.bg-white,
+    html:not(.dark) header a.bg-white {
+      background-color: #0F172A !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) main .text-slate-100,
+    html:not(.dark) main .text-slate-200,
+    html:not(.dark) main .text-slate-300,
+    html:not(.dark) header .text-slate-300,
+    html:not(.dark) #modal-container .text-slate-200,
+    html:not(.dark) #brand-system-modal .text-slate-300,
+    html:not(.dark) footer .text-slate-300 {
+      color: #1E293B !important;
+    }
+    html:not(.dark) main .text-slate-400,
+    html:not(.dark) header .text-slate-400,
+    html:not(.dark) #modal-container .text-slate-400,
+    html:not(.dark) #brand-system-modal .text-slate-400 {
+      color: #475569 !important;
+    }
+    html:not(.dark) main .text-slate-500,
+    html:not(.dark) footer .text-slate-500 {
+      color: #64748B !important;
+    }
+    html:not(.dark) main .text-sky-400,
+    html:not(.dark) header .text-sky-400,
+    html:not(.dark) footer .text-sky-400,
+    html:not(.dark) #modal-container .text-sky-400,
+    html:not(.dark) #brand-system-modal .text-sky-400 {
+      color: #0284C7 !important;
+    }
+    html:not(.dark) main .text-emerald-400 {
+      color: #059669 !important;
+    }
+    html:not(.dark) main .text-rose-400,
+    html:not(.dark) main .text-rose-300 {
+      color: #E11D48 !important;
+    }
+    html:not(.dark) main .text-amber-300 {
+      color: #D97706 !important;
+    }
+    /* CORRECCIÓN DE CONTRASTE PARA ETIQUETAS SOBRE FOTOS EN MODO CLARO */
+    html:not(.dark) #workflows-grid article a.block .text-slate-200 {
+      color: #0F172A !important;
+    }
+    html:not(.dark) #workflows-grid article a.block .bg-emerald-500\/20 {
+      background-color: rgba(236, 253, 245, 0.94) !important;
+      border-color: #A7F3D0 !important;
+    }
+    html:not(.dark) #workflows-grid article a.block .text-emerald-300 {
+      color: #065F46 !important;
+    }
+    html:not(.dark) .hero-gradient-fade {
+      background: linear-gradient(to top, #F8FAFC, rgba(11, 12, 14, 0.7), rgba(11, 12, 14, 0.4)) !important;
     }
   </style>
 </head>
@@ -152,11 +249,27 @@
         <button onclick="openBrandModal()" class="text-sky-400 hover:text-sky-300 font-semibold transition-colors">Identidad de Marca</button>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-2 border border-brand-border bg-brand-pill px-3 py-1 rounded-full text-[11px] font-medium text-slate-300">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>25 Protocolos Activos</span>
         </div>
+
+        <button 
+          id="theme-toggle" 
+          onclick="toggleTheme()" 
+          aria-label="Cambiar modo claro u oscuro"
+          class="p-2 rounded-xl border border-brand-border bg-brand-pill text-slate-300 hover:text-sky-400 transition-all shadow-sm flex items-center justify-center"
+          title="Cambiar tema"
+        >
+          <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
         <a href="#catalogo" class="text-xs font-bold px-3.5 sm:px-4 py-2 rounded-xl bg-white text-black hover:bg-sky-400 hover:text-black transition-all shadow-sm">
           Explorar
         </a>
@@ -174,11 +287,11 @@
         referrerpolicy="no-referrer"
         class="w-full h-full object-cover object-center filter brightness-50 contrast-125 scale-105"
       >
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/70 to-[#0B0C0E]/40"></div>
+      <div class="hero-gradient-fade absolute inset-0 bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/70 to-[#0B0C0E]/40"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-[#0B0C0E]/60 via-transparent to-[#0B0C0E]/60"></div>
     </div>
 
-    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center animate-fade-in-up">
+    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
       <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-[1.1] sm:leading-[1.04] mb-4 sm:mb-6 drop-shadow-2xl">
         Toma el atajo. <br />
         <span class="bg-gradient-to-r from-sky-400 via-slate-200 to-slate-400 bg-clip-text text-transparent">
@@ -205,10 +318,9 @@
   <!-- CONTENEDOR PRINCIPAL -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-28 flex-1 w-full relative z-10">
 
-    <!-- SCANNER DE COMPOSICIÓN CON ESTUDIO INDEPENDIENTE POR MODO -->
+    <!-- SCANNER DE COMPOSICIÓN -->
     <section id="estudio-composicion" class="mb-24 p-5 sm:p-10 rounded-2xl sm:rounded-3xl bg-brand-surface/70 border border-brand-border/80 backdrop-blur-xl shadow-2xl">
       
-      <!-- CABECERA DE LA HERRAMIENTA -->
       <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-8">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-400 font-mono text-[11px] mb-3 font-semibold">
@@ -223,7 +335,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-          <label class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-200 text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-2">
+          <label class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-200 text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-2 border border-slate-300">
             <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
             <span>Subir Mi Diseño (PNG/JPG)</span>
             <input type="file" id="user-image-input" accept="image/*" class="hidden">
@@ -237,7 +349,6 @@
         </div>
       </div>
 
-      <!-- BOTONES DE FILTROS ÓPTICOS (DISPARAN SU PROPIO ESTUDIO) -->
       <div class="flex flex-wrap gap-2 mb-6 p-2 rounded-2xl bg-brand-card border border-brand-border/80">
         <button id="btn-mode-normal" onclick="setAuditMode('normal')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-sky-400 text-black shadow-sm">
           Vista Normal (RGB)
@@ -253,10 +364,8 @@
         </button>
       </div>
 
-      <!-- LIENZO Y PANEL DE DIAGNÓSTICO EN VIVO -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        <!-- VISOR GRÁFICO -->
         <div class="lg:col-span-7 bg-[#07080A] rounded-2xl p-4 sm:p-6 border border-brand-border/80 relative flex items-center justify-center min-h-[460px] overflow-hidden shadow-inner">
           <div id="image-viewport" class="relative max-w-full max-h-[480px] rounded-xl overflow-hidden transition-all duration-300">
             <img 
@@ -266,7 +375,6 @@
               crossorigin="anonymous"
               referrerpolicy="no-referrer"
               class="max-h-[450px] w-auto object-contain mx-auto transition-all duration-300"
-              onload="runCompleteVisualAudit()"
             >
           </div>
 
@@ -277,10 +385,8 @@
           </div>
         </div>
 
-        <!-- PANEL DE DIAGNÓSTICO ADAPTABLE AL MODO ACTIVO -->
         <div class="lg:col-span-5 space-y-5">
           
-          <!-- TARJETA 1: SCORECARD ESPECÍFICO DE LA PRUEBA -->
           <div class="p-5 rounded-2xl bg-brand-card border border-brand-border">
             <div class="flex justify-between items-center mb-3">
               <span id="score-label" class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
@@ -291,18 +397,15 @@
               </span>
             </div>
 
-            <!-- Medidor numérico grande -->
             <div class="flex items-baseline gap-2 mb-3">
               <span id="score-number" class="text-4xl font-extrabold text-white">--</span>
               <span id="score-unit" class="text-sm font-mono text-slate-400">/ 100 pts</span>
             </div>
 
-            <!-- Barra de progreso -->
             <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden mb-4">
               <div id="score-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-700" style="width: 0%;"></div>
             </div>
 
-            <!-- Métricas dinámicas en 3 cajas -->
             <div id="metrics-grid" class="grid grid-cols-3 gap-2 text-center text-xs font-mono border-t border-brand-border/60 pt-3">
               <div class="p-2 rounded-lg bg-brand-surface border border-brand-border/40">
                 <span id="m1-title" class="text-[10px] text-slate-500 block truncate">Aire Visual</span>
@@ -319,7 +422,6 @@
             </div>
           </div>
 
-          <!-- TARJETA 2: PALETA DOMINANTE REAL EXTRAÍDA -->
           <div class="p-5 rounded-2xl bg-brand-card border border-brand-border">
             <div class="flex justify-between items-center mb-2">
               <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
@@ -328,12 +430,9 @@
               <span class="text-[10px] font-mono text-slate-500">Clic para copiar</span>
             </div>
             
-            <div id="palette-swatches" class="flex flex-wrap gap-2.5">
-              <!-- Swatches reales -->
-            </div>
+            <div id="palette-swatches" class="flex flex-wrap gap-2.5"></div>
           </div>
 
-          <!-- TARJETA 3: ESTUDIO CLÍNICO Y PLAN DE ACCIÓN DEL MODO ACTIVO -->
           <div class="p-5 rounded-2xl bg-brand-card border border-brand-border space-y-3">
             <span id="verdict-tag" class="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-semibold block">
               Diagnóstico de la Prueba Actual
@@ -347,9 +446,7 @@
               <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 block font-semibold">
                 Qué debes hacer para corregirlo:
               </span>
-              <ul id="verdict-actions" class="space-y-1.5 text-xs text-slate-400 leading-relaxed">
-                <!-- Recomendaciones clínicas -->
-              </ul>
+              <ul id="verdict-actions" class="space-y-1.5 text-xs text-slate-400 leading-relaxed"></ul>
             </div>
           </div>
 
@@ -438,7 +535,7 @@
       </div>
     </section>
 
-    <!-- GRID DE 25 WORKFLOWS -->
+    <!-- GRID DE 25 WORKFLOWS (SIN ANIMACIÓN OCULTA QUE BLOQUEE MÓVILES) -->
     <section id="workflows-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-20 sm:mb-24">
     </section>
 
@@ -516,7 +613,7 @@
     </div>
   </footer>
 
-  <!-- MODAL: MINI-MANUAL DE IDENTIDAD VISUAL (SISTEMA GRÁFICO) -->
+  <!-- MODAL: MINI-MANUAL DE IDENTIDAD VISUAL -->
   <div id="brand-system-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
       
@@ -529,7 +626,6 @@
       </div>
 
       <div class="space-y-8">
-        <!-- 1. CONSTRUCCIÓN DEL ISOTIPO -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center p-5 rounded-2xl bg-brand-card border border-brand-border">
           <div class="sm:col-span-4 flex items-center justify-center p-6 rounded-xl bg-[#07080A] border border-dashed border-sky-500/30 relative">
             <div class="h-20 w-20 rounded-2xl bg-zinc-900 border border-brand-border flex items-center justify-center shadow-2xl relative">
@@ -547,19 +643,18 @@
           </div>
         </div>
 
-        <!-- 2. PALETA CROMÁTICA OFICIAL -->
         <div>
-          <h4 class="text-sm font-bold text-white mb-3">02. Sistema Cromático (Alto Contraste Nocturno)</h4>
+          <h4 class="text-sm font-bold text-white mb-3">02. Sistema Cromático Adaptativo (Modo Dual)</h4>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="p-3 rounded-xl bg-brand-card border border-brand-border">
               <div class="w-full h-10 rounded-lg bg-[#0B0C0E] border border-white/10 mb-2"></div>
               <div class="text-xs font-bold text-white font-mono">#0B0C0E</div>
-              <div class="text-[10px] text-slate-400">Obsidiana (Base)</div>
+              <div class="text-[10px] text-slate-400">Obsidiana (Dark Base)</div>
             </div>
             <div class="p-3 rounded-xl bg-brand-card border border-brand-border">
-              <div class="w-full h-10 rounded-lg bg-[#181B22] border border-white/10 mb-2"></div>
-              <div class="text-xs font-bold text-white font-mono">#181B22</div>
-              <div class="text-[10px] text-slate-400">Superficie Card</div>
+              <div class="w-full h-10 rounded-lg bg-[#F8FAFC] border border-slate-300 mb-2"></div>
+              <div class="text-xs font-bold text-white font-mono">#F8FAFC</div>
+              <div class="text-[10px] text-slate-400">Papel Suizo (Light Base)</div>
             </div>
             <div class="p-3 rounded-xl bg-brand-card border border-brand-border">
               <div class="w-full h-10 rounded-lg bg-[#38BDF8] mb-2"></div>
@@ -567,14 +662,13 @@
               <div class="text-[10px] text-slate-400">Cian Eléctrico (Acción)</div>
             </div>
             <div class="p-3 rounded-xl bg-brand-card border border-brand-border">
-              <div class="w-full h-10 rounded-lg bg-[#F1F5F9] mb-2"></div>
-              <div class="text-xs font-bold text-white font-mono">#F1F5F9</div>
-              <div class="text-[10px] text-slate-400">Texto (Ratio > 14:1)</div>
+              <div class="w-full h-10 rounded-lg bg-[#181B22] border border-white/10 mb-2"></div>
+              <div class="text-xs font-bold text-white font-mono">#181B22</div>
+              <div class="text-[10px] text-slate-400">Superficie Card</div>
             </div>
           </div>
         </div>
 
-        <!-- 3. ESPÉCIMEN TIPOGRÁFICO -->
         <div class="p-5 rounded-2xl bg-brand-card border border-brand-border space-y-4">
           <h4 class="text-sm font-bold text-white">03. Arquitectura Tipográfica</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -648,7 +742,9 @@
   </div>
 
   <script>
-    // BASE DE DATOS MAESTRA DEFINITIVA: LOS 25 PROTOCOLOS DESBLOQUEADOS CON IMÁGENES ÚNICAS
+    // ====================================================================
+    // 1. BASE DE DATOS Y RENDER INMEDIATO DE LOS 25 ARTÍCULOS (CERO BLOQUEOS)
+    // ====================================================================
     const WORKFLOWS_DATA = [
       { id: 'wf-01', url: 'auditoria-ensayos.html', status: 'active', title: 'Auditoría sin piedad de textos y propuestas', category: 'Redacción', timeSaved: '45 min', slowTime: '60 min', fastTime: '3 min', image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80', summary: 'Encuentra las 3 debilidades de tu texto antes de presentarlo y blinda tu argumento contra objeciones de clientes o profesores.', recommendedModel: 'Claude 3.5 Sonnet', prompt: `Actúa como un evaluador implacable. Analiza de forma crítica este texto y dime sin rodeos cuáles son sus 3 puntos más débiles.\n\n[PEGA TU TEXTO AQUÍ]` },
       { id: 'wf-02', url: 'desmontar-papers.html', status: 'active', title: 'Desmontar estudios de mercado densos', category: 'Estrategia', timeSaved: '60 min', slowTime: '90 min', fastTime: '4 min', image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80', summary: 'Extrae hallazgos, números clave y oportunidades de negocio de reportes de 30 páginas sin leer palabreo de relleno.', recommendedModel: 'Claude 3.5 Sonnet / GPT-4o', prompt: `Actúa como un analista de estrategia. Procesa el siguiente reporte y genera una tabla sinóptica con los hallazgos indispensables.\n\n[PEGA EL TEXTO AQUÍ]` },
@@ -687,6 +783,7 @@
     const filterButtons = document.querySelectorAll('.filter-btn');
 
     function renderCards() {
+      if (!grid) return;
       const filtered = WORKFLOWS_DATA.filter(wf => {
         const matchesCat = activeCategory === 'Todos' || wf.category === activeCategory;
         const matchesSearch = wf.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -696,13 +793,13 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
+        if (emptyState) emptyState.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
-      grid.innerHTML = filtered.map((wf, idx) => `
-        <article class="card-sheen bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-brand-accent/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50" style="animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${idx * 0.04}s both;">
+      if (emptyState) emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((wf) => `
+        <article class="card-sheen bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-brand-accent/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50">
           <div>
             <a href="${wf.url}" class="block relative h-40 sm:h-44 w-full overflow-hidden bg-slate-900 group">
               <img src="${wf.image}" alt="${wf.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" loading="lazy">
@@ -752,17 +849,80 @@
       `).join('');
     }
 
+    // RENDERIZADO INMEDIATO ANTES QUE NADA PARA GARANTIZAR QUE SIEMPRE SE VEAN
+    renderCards();
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCards();
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-brand-surface text-slate-400 border border-brand-border hover:text-white';
+        });
+        btn.className = 'filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-white text-black font-semibold shadow-sm';
+        renderCards();
+      });
+    });
+
     // ====================================================================
-    // MOTOR DE AUDITORÍA REAL CON EVALUACIÓN DINÁMICA POR CADA PRUEBA
+    // 2. CONTROL SEGURO DE MODO CLARO / OSCURO
+    // ====================================================================
+    const htmlEl = document.documentElement;
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+
+    function applyThemeIcons(isDark) {
+      if (!iconSun || !iconMoon) return;
+      if (isDark) {
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      } else {
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+      }
+    }
+
+    function toggleTheme() {
+      const isCurrentlyDark = htmlEl.classList.contains('dark');
+      if (isCurrentlyDark) {
+        htmlEl.classList.remove('dark');
+        try { localStorage.setItem('theme', 'light'); } catch(e) {}
+        applyThemeIcons(false);
+      } else {
+        htmlEl.classList.add('dark');
+        try { localStorage.setItem('theme', 'dark'); } catch(e) {}
+        applyThemeIcons(true);
+      }
+    }
+
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        applyThemeIcons(false);
+      } else {
+        htmlEl.classList.add('dark');
+        applyThemeIcons(true);
+      }
+    } catch(e) {}
+
+    // ====================================================================
+    // 3. MOTOR DE AUDITORÍA VISUAL (AISLADO EN TRY/CATCH)
     // ====================================================================
     const auditImg = document.getElementById('audit-image');
     const imageViewport = document.getElementById('image-viewport');
     const modeBadge = document.getElementById('mode-badge');
 
     let currentMetrics = {
-      score: 65,
+      score: 86,
       negativeSpace: 45,
-      contrastRatio: 4.5,
+      contrastRatio: 8.2,
       palette: ['#FFFFFF', '#F05A22', '#005C8A', '#9E8272', '#1E222D'],
       saturatedRatio: 25
     };
@@ -771,31 +931,34 @@
 
     function setAuditMode(mode) {
       activeAuditMode = mode;
+      if (!imageViewport) return;
       imageViewport.className = 'relative max-w-full max-h-[480px] rounded-xl overflow-hidden transition-all duration-300';
 
       ['normal', 'squint', 'tonal', 'noise'].forEach(m => {
         const btn = document.getElementById(`btn-mode-${m}`);
-        btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-brand-pill';
+        if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-brand-pill';
       });
 
       const activeBtn = document.getElementById(`btn-mode-${mode}`);
-      activeBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-sky-400 text-black shadow-sm';
+      if (activeBtn) activeBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-sky-400 text-black shadow-sm';
 
-      if (mode === 'normal') {
-        modeBadge.textContent = 'Modo: Normal (Color RGB)';
-        modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-sky-400 border border-sky-400/30';
-      } else if (mode === 'squint') {
-        imageViewport.classList.add('view-squint');
-        modeBadge.textContent = 'Modo: Squint Test (Desenfoque Óptico 14px)';
-        modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-amber-300 border border-amber-400/30';
-      } else if (mode === 'tonal') {
-        imageViewport.classList.add('view-tonal');
-        modeBadge.textContent = 'Modo: Valor Tonal (Escala de Grises)';
-        modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-indigo-300 border border-indigo-400/30';
-      } else if (mode === 'noise') {
-        imageViewport.classList.add('view-noise');
-        modeBadge.textContent = 'Modo: Escáner de Ruido y Bordes';
-        modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-rose-300 border border-rose-400/30';
+      if (modeBadge) {
+        if (mode === 'normal') {
+          modeBadge.textContent = 'Modo: Normal (Color RGB)';
+          modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-sky-400 border border-sky-400/30';
+        } else if (mode === 'squint') {
+          imageViewport.classList.add('view-squint');
+          modeBadge.textContent = 'Modo: Squint Test (Desenfoque Óptico 14px)';
+          modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-amber-300 border border-amber-400/30';
+        } else if (mode === 'tonal') {
+          imageViewport.classList.add('view-tonal');
+          modeBadge.textContent = 'Modo: Valor Tonal (Escala de Grises)';
+          modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-indigo-300 border border-indigo-400/30';
+        } else if (mode === 'noise') {
+          imageViewport.classList.add('view-noise');
+          modeBadge.textContent = 'Modo: Escáner de Ruido y Bordes';
+          modeBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black/80 backdrop-blur-md text-rose-300 border border-rose-400/30';
+        }
       }
 
       renderScorecardReport();
@@ -815,6 +978,8 @@
       const verdictTag = document.getElementById('verdict-tag');
       const verdictSummary = document.getElementById('verdict-summary');
       const verdictActions = document.getElementById('verdict-actions');
+
+      if (!scoreLabel || !scoreNumber) return;
 
       const m = currentMetrics;
 
@@ -950,17 +1115,20 @@
       }
     }
 
-    document.getElementById('user-image-input').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-          auditImg.src = evt.target.result;
-          setAuditMode('normal');
+    const imgInput = document.getElementById('user-image-input');
+    if (imgInput) {
+      imgInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(evt) {
+            auditImg.src = evt.target.result;
+            setAuditMode('normal');
+          }
+          reader.readAsDataURL(file);
         }
-        reader.readAsDataURL(file);
-      }
-    });
+      });
+    }
 
     function loadSampleImage(type) {
       if (type === 'bad') {
@@ -973,6 +1141,7 @@
 
     function runCompleteVisualAudit() {
       const swatchesContainer = document.getElementById('palette-swatches');
+      if (!swatchesContainer || !auditImg) return;
       swatchesContainer.innerHTML = '';
 
       const canvas = document.createElement('canvas');
@@ -997,9 +1166,7 @@
           if (a < 128) continue;
 
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          if (lum > 220 || lum < 35) {
-            lightPixels++;
-          }
+          if (lum > 220 || lum < 35) lightPixels++;
 
           const max = Math.max(r, g, b);
           const min = Math.min(r, g, b);
@@ -1083,29 +1250,39 @@
         renderScorecardReport();
 
       } catch (e) {
-        console.error("Error en auditoría:", e);
+        renderScorecardReport();
       }
+    }
+
+    if (auditImg) {
+      auditImg.addEventListener('load', runCompleteVisualAudit);
+      if (auditImg.complete) runCompleteVisualAudit();
     }
 
     function rgbToHex(r, g, b) {
       return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
     }
 
-    // MODAL MANUAL DE IDENTIDAD VISUAL
+    // ====================================================================
+    // 4. MODALES Y CALCULADORA
+    // ====================================================================
     const brandModal = document.getElementById('brand-system-modal');
     function openBrandModal() {
+      if (!brandModal) return;
       brandModal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
     function closeBrandModal() {
+      if (!brandModal) return;
       brandModal.classList.add('hidden');
       document.body.style.overflow = '';
     }
-    brandModal.addEventListener('click', (e) => {
-      if (e.target === brandModal) closeBrandModal();
-    });
+    if (brandModal) {
+      brandModal.addEventListener('click', (e) => {
+        if (e.target === brandModal) closeBrandModal();
+      });
+    }
 
-    // MODAL GENERAL DE WORKFLOWS
     const modal = document.getElementById('modal-container');
     const modalTitle = document.getElementById('modal-title');
     const modalCat = document.getElementById('modal-category');
@@ -1118,7 +1295,7 @@
 
     function openModal(id) {
       currentSelectedWf = WORKFLOWS_DATA.find(w => w.id === id);
-      if (!currentSelectedWf) return;
+      if (!currentSelectedWf || !modal) return;
 
       modalTitle.textContent = currentSelectedWf.title;
       modalCat.textContent = currentSelectedWf.category;
@@ -1144,29 +1321,16 @@
     }
 
     function closeModal() {
+      if (!modal) return;
       modal.classList.add('hidden');
       document.body.style.overflow = '';
     }
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderCards();
-    });
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeCategory = btn.dataset.cat;
-        filterButtons.forEach(b => {
-          b.className = 'filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-brand-surface text-slate-400 border border-brand-border hover:text-white';
-        });
-        btn.className = 'filter-btn px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-medium transition-all bg-white text-black font-semibold shadow-sm';
-        renderCards();
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
       });
-    });
+    }
 
     const calcPapers = document.getElementById('calc-papers');
     const calcEssays = document.getElementById('calc-essays');
@@ -1175,6 +1339,7 @@
     const calculatedHours = document.getElementById('calculated-hours');
 
     function updateCalculatedHours() {
+      if (!calcPapers || !calcEssays) return;
       const papers = parseInt(calcPapers.value);
       const essays = parseInt(calcEssays.value);
       calcPapersVal.textContent = papers;
@@ -1183,86 +1348,86 @@
       calculatedHours.textContent = total;
     }
 
-    calcPapers.addEventListener('input', updateCalculatedHours);
-    calcEssays.addEventListener('input', updateCalculatedHours);
+    if (calcPapers) calcPapers.addEventListener('input', updateCalculatedHours);
+    if (calcEssays) calcEssays.addEventListener('input', updateCalculatedHours);
 
-    renderCards();
+    // ====================================================================
+    // 5. MOTOR WEBGL PROTEGIDO (SI FALLA EN UN DISPOSITIVO VIEJO NO ROMPE NADA)
+    // ====================================================================
+    try {
+      const container = document.getElementById('webgl-canvas');
+      if (container && typeof THREE !== 'undefined') {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+        camera.position.z = 400;
 
-    // MOTOR WEBGL OPTIMIZADO
-    const container = document.getElementById('webgl-canvas');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
-    camera.position.z = 400;
+        const renderer = new THREE.WebGLRenderer({ canvas: container, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    const renderer = new THREE.WebGLRenderer({ canvas: container, alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        const isMobile = window.innerWidth < 768;
+        const particleCount = isMobile ? 300 : 700;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
 
-    const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 350 : 750;
-    const geometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
+        const baseColor = new THREE.Color('#38BDF8');
+        const altColor = new THREE.Color('#818CF8');
 
-    const baseColor = new THREE.Color('#38BDF8');
-    const altColor = new THREE.Color('#818CF8');
+        for (let i = 0; i < particleCount * 3; i += 3) {
+          positions[i] = (Math.random() - 0.5) * 1200;
+          positions[i + 1] = (Math.random() - 0.5) * 1200;
+          positions[i + 2] = (Math.random() - 0.5) * 800;
 
-    for (let i = 0; i < particleCount * 3; i += 3) {
-      positions[i] = (Math.random() - 0.5) * 1200;
-      positions[i + 1] = (Math.random() - 0.5) * 1200;
-      positions[i + 2] = (Math.random() - 0.5) * 800;
+          const mixed = Math.random() > 0.5 ? baseColor : altColor;
+          colors[i] = mixed.r;
+          colors[i + 1] = mixed.g;
+          colors[i + 2] = mixed.b;
+        }
 
-      const mixed = Math.random() > 0.5 ? baseColor : altColor;
-      colors[i] = mixed.r;
-      colors[i + 1] = mixed.g;
-      colors[i + 2] = mixed.b;
-    }
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const material = new THREE.PointsMaterial({
+          size: isMobile ? 2.5 : 3,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.5,
+          blending: THREE.AdditiveBlending
+        });
 
-    const material = new THREE.PointsMaterial({
-      size: isMobile ? 2.5 : 3,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.5,
-      blending: THREE.AdditiveBlending
-    });
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
 
-    const particles = new THREE.Points(geometry, material);
-    scene.add(particles);
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
 
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetX = 0;
-    let targetY = 0;
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX - window.innerWidth / 2) * 0.25;
+          mouseY = (e.clientY - window.innerHeight / 2) * 0.25;
+        }, { passive: true });
 
-    window.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX - window.innerWidth / 2) * 0.25;
-      mouseY = (e.clientY - window.innerHeight / 2) * 0.25;
-    }, { passive: true });
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
 
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    function animateWebGL() {
-      requestAnimationFrame(animateWebGL);
-
-      targetX += (mouseX - targetX) * 0.05;
-      targetY += (mouseY - targetY) * 0.05;
-
-      particles.rotation.x += 0.0003;
-      particles.rotation.y += 0.0005;
-
-      particles.position.x = targetX * 0.6;
-      particles.position.y = -targetY * 0.6;
-
-      renderer.render(scene, camera);
-    }
-    animateWebGL();
+        function animateWebGL() {
+          requestAnimationFrame(animateWebGL);
+          targetX += (mouseX - targetX) * 0.05;
+          targetY += (mouseY - targetY) * 0.05;
+          particles.rotation.x += 0.0003;
+          particles.rotation.y += 0.0005;
+          particles.position.x = targetX * 0.6;
+          particles.position.y = -targetY * 0.6;
+          renderer.render(scene, camera);
+        }
+        animateWebGL();
+      }
+    } catch(e) {}
   </script>
 </body>
 </html>
